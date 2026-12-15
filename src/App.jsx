@@ -1,1 +1,1484 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Compass,
+  Mountain,
+  Flame,
+  Camera,
+  Palette,
+  Menu,
+  X,
+  ArrowRight,
+  MapPin,
+  Clock,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  CheckCircle2,
+  Sparkles,
+  BookOpen,
+  Utensils,
+  Layers,
+  Send,
+  Instagram,
+  Youtube,
+  Share2,
+  Maximize2,
+  Filter,
+} from 'lucide-react';
+import {
+  SITE_META,
+  QUOTES,
+  ADVENTURES,
+  RECIPES_AND_CAMP,
+  PHOTOGRAPHS,
+  ARTWORKS,
+} from './data/siteData';
 
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home', title: 'TheSCAYWay — Find Your Way. Follow the Wild.' },
+  { id: 'adventures', label: 'Adventures', title: 'Adventures & Trail Journal — TheSCAYWay' },
+  { id: 'camp-kitchen', label: 'Camp & Kitchen', title: 'Camp & Kitchen — TheSCAYWay' },
+  { id: 'photography', label: 'Photography', title: 'Nature Photography Portfolio — TheSCAYWay' },
+  { id: 'creative-corner', label: 'Creative Corner', title: 'Creative Corner & Art Studio — TheSCAYWay' },
+];
+
+export default function App() {
+  const [activePage, setActivePage] = useState('home');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Interactive Modal States
+  const [selectedAdventure, setSelectedAdventure] = useState(null);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+  const [checkedIngredients, setCheckedIngredients] = useState({});
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [lightboxItems, setLightboxItems] = useState([]);
+  const [selectedArt, setSelectedArt] = useState(null);
+
+  // Update page title & scroll to top on navigation
+  useEffect(() => {
+    const current = NAV_ITEMS.find((item) => item.id === activePage);
+    if (current) {
+      document.title = current.title;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+  }, [activePage]);
+
+  // Sticky navbar elevation on scroll
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Keyboard navigation for Photo Lightbox
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') {
+        setLightboxIndex((prev) => (prev + 1) % lightboxItems.length);
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightboxIndex((prev) => (prev - 1 + lightboxItems.length) % lightboxItems.length);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex, lightboxItems]);
+
+  const openLightbox = (items, index) => {
+    setLightboxItems(items);
+    setLightboxIndex(index);
+  };
+
+  const toggleIngredient = (recipeId, idx) => {
+    const key = `${recipeId}-${idx}`;
+    setCheckedIngredients((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F7F5ED] text-[#243D2C] paper-grain selection:bg-[#A3B18A]/40">
+      {/* ==================== STICKY NAVIGATION ==================== */}
+      <header
+        className={`sticky top-0 z-40 transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#F7F5ED]/95 backdrop-blur-md shadow-sm border-b border-[#243D2C]/10 py-3'
+            : 'bg-[#F7F5ED]/85 backdrop-blur-sm border-b border-[#243D2C]/5 py-4'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          {/* Brand Logo */}
+          <button
+            onClick={() => setActivePage('home')}
+            className="flex items-center gap-3 text-left group focus:outline-none"
+          >
+            <span className="w-10 h-10 rounded-full bg-[#243D2C] text-[#F7F5ED] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-sm">
+              <Compass className="w-5 h-5 text-[#A3B18A]" />
+            </span>
+            <div>
+              <span className="block font-editorial text-2xl font-bold tracking-tight text-[#243D2C] leading-none">
+                TheSCAYWay
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#647653] mt-1 font-medium">
+                Outdoor & Creative Journal
+              </span>
+            </div>
+          </button>
+
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActivePage(item.id)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-[#243D2C] text-[#F7F5ED] shadow-sm'
+                      : 'text-[#243D2C]/80 hover:text-[#243D2C] hover:bg-[#E8DFCA]/70'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-xl text-[#243D2C] hover:bg-[#E8DFCA]/70 transition-colors"
+            aria-label="Toggle Menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-[#F7F5ED] border-b border-[#243D2C]/15 px-4 pt-3 pb-6 space-y-2 animate-fade-in">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => setActivePage(item.id)}
+                  className={`w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#243D2C] text-[#F7F5ED]'
+                      : 'text-[#243D2C] hover:bg-[#E8DFCA]/70'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </header>
+
+      {/* ==================== MAIN PAGE CONTENT ==================== */}
+      <main className="flex-grow">
+        {activePage === 'home' && (
+          <HomePage
+            onNavigate={setActivePage}
+            onSelectAdventure={setSelectedAdventure}
+            onOpenLightbox={openLightbox}
+          />
+        )}
+        {activePage === 'adventures' && (
+          <AdventuresPage onSelectAdventure={setSelectedAdventure} />
+        )}
+        {activePage === 'camp-kitchen' && (
+          <CampKitchenPage onSelectRecipe={setSelectedRecipe} />
+        )}
+        {activePage === 'photography' && (
+          <PhotographyPage onOpenLightbox={openLightbox} />
+        )}
+        {activePage === 'creative-corner' && (
+          <CreativeCornerPage onSelectArt={setSelectedArt} />
+        )}
+      </main>
+
+      {/* ==================== FOOTER ==================== */}
+      <Footer onNavigate={setActivePage} />
+
+      {/* ==================== INTERACTIVE MODALS ==================== */}
+      {selectedAdventure && (
+        <AdventureModal
+          adventure={selectedAdventure}
+          onClose={() => setSelectedAdventure(null)}
+        />
+      )}
+
+      {selectedRecipe && (
+        <RecipeModal
+          recipe={selectedRecipe}
+          checkedIngredients={checkedIngredients}
+          onToggleIngredient={toggleIngredient}
+          onClose={() => setSelectedRecipe(null)}
+        />
+      )}
+
+      {lightboxIndex !== null && lightboxItems[lightboxIndex] && (
+        <PhotoLightbox
+          items={lightboxItems}
+          currentIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onPrev={() =>
+            setLightboxIndex((lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length)
+          }
+          onNext={() => setLightboxIndex((lightboxIndex + 1) % lightboxItems.length)}
+        />
+      )}
+
+      {selectedArt && (
+        <ArtworkModal artwork={selectedArt} onClose={() => setSelectedArt(null)} />
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 1: HOME
+   ============================================================================ */
+function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
+  const [quoteIdx, setQuoteIdx] = useState(0);
+
+  const pillars = [
+    {
+      page: 'adventures',
+      title: 'Adventures & Trails',
+      desc: 'High-altitude ridge traverses, misty pine camps, and field dispatches from the backcountry.',
+      icon: Mountain,
+      image: ADVENTURES[0].coverImage,
+      tag: 'Explore Trails',
+    },
+    {
+      page: 'camp-kitchen',
+      title: 'Camp & Kitchen',
+      desc: 'Cast-iron ember cooking, ultralight trail ramen, morning pour-overs, and tarp setups.',
+      icon: Flame,
+      image: RECIPES_AND_CAMP[0].image,
+      tag: 'View Recipes',
+    },
+    {
+      page: 'photography',
+      title: 'Nature Photography',
+      desc: 'Quiet frames of alpine alpenglow, cathedral forests, cascading gorges, and starlit camps.',
+      icon: Camera,
+      image: PHOTOGRAPHS[2].url,
+      tag: 'Open Gallery',
+    },
+    {
+      page: 'creative-corner',
+      title: 'Creative Corner',
+      desc: 'Plein air watercolors, sepia field sketches, landscape oils, and hand-drawn trail maps.',
+      icon: Palette,
+      image: ARTWORKS[0].image,
+      tag: 'Enter Studio',
+    },
+  ];
+
+  return (
+    <div className="animate-fade-in">
+      {/* Full-Screen Nature Hero */}
+      <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#243D2C]">
+        <img
+          src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2000&q=85"
+          alt="Misty mountain ridges at sunrise"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-75"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#243D2C]/70 via-[#243D2C]/45 to-[#243D2C]/90" />
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-[#F7F5ED] py-20">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F7F5ED]/15 backdrop-blur-md border border-[#F7F5ED]/25 text-xs uppercase tracking-[0.25em] text-[#E8DFCA] mb-6">
+            <Compass className="w-3.5 h-3.5 text-[#A3B18A]" />
+            Field Journal & Creative Portfolio
+          </span>
+          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] mb-6">
+            Find Your Way. <br />
+            <span className="italic font-normal text-[#E8DFCA]">Follow the Wild.</span>
+          </h1>
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#F7F5ED]/90 font-light leading-relaxed mb-10">
+            Welcome to <strong className="font-semibold text-white">TheSCAYWay</strong> — a personal
+            chronicle of mountain trails, woodsmoke recipes, quiet photographs, and watercolors
+            painted along the path.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              onClick={() => onNavigate('adventures')}
+              className="px-7 py-3.5 rounded-full bg-[#A3B18A] text-[#243D2C] font-semibold text-sm tracking-wide hover:bg-[#F7F5ED] transition-all duration-300 shadow-lg flex items-center gap-2"
+            >
+              Read Trail Dispatches
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => onNavigate('photography')}
+              className="px-7 py-3.5 rounded-full bg-[#243D2C]/60 backdrop-blur-md text-[#F7F5ED] border border-[#F7F5ED]/35 font-medium text-sm tracking-wide hover:bg-[#F7F5ED]/15 transition-all duration-300"
+            >
+              Explore Photography
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Introduction */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          The Ethos
+        </span>
+        <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-[#243D2C] mt-3 mb-6 leading-tight">
+          Slow miles, honest meals over glowing embers, and a sketchbook tucked beside the compass.
+        </h2>
+        <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          TheSCAYWay was created as a living digital field notebook—bridging backcountry exploration
+          with creative stillness. Whether pitching a tarp under rain-heavy pines, simmering trail
+          broth at dusk, or capturing morning mist on cotton paper, every entry celebrates simple
+          living in wild places.
+        </p>
+      </section>
+
+      {/* Featured Categories (4 Pillars) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <span className="text-xs uppercase tracking-[0.22em] text-[#647653] font-semibold">
+              Chapters of the Journal
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1">
+              Explore by Discipline
+            </h2>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {pillars.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.page}
+                onClick={() => onNavigate(item.page)}
+                className="group cursor-pointer rounded-2xl overflow-hidden bg-[#E8DFCA]/45 border border-[#243D2C]/10 hover:border-[#243D2C]/30 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md flex flex-col"
+              >
+                <div className="relative h-56 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/70 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#F7F5ED]/90 text-[#243D2C] flex items-center justify-center shadow-sm">
+                    <Icon className="w-4 h-4 text-[#243D2C]" />
+                  </span>
+                </div>
+                <div className="p-6 flex-grow flex flex-col justify-between">
+                  <div>
+                    <h3 className="font-editorial text-2xl font-semibold text-[#243D2C] mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#243D2C]/75 leading-relaxed mb-5">{item.desc}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#806044] group-hover:text-[#243D2C] transition-colors">
+                    {item.tag}
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Featured Adventures Strip */}
+      <section className="bg-[#E8DFCA]/55 border-y border-[#243D2C]/10 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="text-xs uppercase tracking-[0.22em] text-[#806044] font-semibold">
+                Recent Trail Notes
+              </span>
+              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1">
+                Featured Adventures
+              </h2>
+            </div>
+            <button
+              onClick={() => onNavigate('adventures')}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#243D2C] hover:text-[#806044] transition-colors"
+            >
+              View All Expeditions <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {ADVENTURES.slice(0, 2).map((adv) => (
+              <article
+                key={adv.id}
+                onClick={() => onSelectAdventure(adv)}
+                className="group cursor-pointer bg-[#F7F5ED] rounded-2xl overflow-hidden border border-[#243D2C]/10 shadow-sm hover:shadow-md transition-all duration-300 grid grid-cols-1 md:grid-cols-12"
+              >
+                <div className="md:col-span-5 relative h-64 md:h-auto overflow-hidden">
+                  <img
+                    src={adv.coverImage}
+                    alt={adv.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#243D2C]/85 text-[#F7F5ED] text-[11px] font-medium">
+                    {adv.difficulty}
+                  </span>
+                </div>
+                <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs text-[#647653] font-medium mb-2">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>{adv.location}</span>
+                      <span>•</span>
+                      <span>{adv.elevation}</span>
+                    </div>
+                    <h3 className="font-editorial text-2xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mb-3">
+                      {adv.title}
+                    </h3>
+                    <p className="text-sm text-[#243D2C]/75 leading-relaxed mb-4">{adv.excerpt}</p>
+                  </div>
+                  <div className="pt-3 border-t border-[#243D2C]/10 flex items-center justify-between text-xs text-[#243D2C]/70">
+                    <span>
+                      {adv.distance} • {adv.duration}
+                    </span>
+                    <span className="font-semibold text-[#243D2C] flex items-center gap-1">
+                      Read Story <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Photography Highlights */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+          <div>
+            <span className="text-xs uppercase tracking-[0.22em] text-[#647653] font-semibold">
+              Through the Lens
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1">
+              Photography Highlights
+            </h2>
+          </div>
+          <button
+            onClick={() => onNavigate('photography')}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#243D2C] hover:text-[#806044] transition-colors"
+          >
+            Enter Full Masonry Portfolio <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {PHOTOGRAPHS.slice(0, 4).map((photo, index) => (
+            <div
+              key={photo.id}
+              onClick={() => onOpenLightbox(PHOTOGRAPHS.slice(0, 4), index)}
+              className="group relative h-80 rounded-2xl overflow-hidden cursor-pointer bg-[#243D2C]"
+            >
+              <img
+                src={photo.url}
+                alt={photo.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-95"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/85 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute bottom-4 left-4 right-4 text-[#F7F5ED]">
+                <span className="text-[10px] uppercase tracking-widest text-[#A3B18A] block mb-1">
+                  {photo.category}
+                </span>
+                <h3 className="font-editorial text-xl font-medium leading-snug">{photo.title}</h3>
+              </div>
+              <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#F7F5ED]/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 className="w-4 h-4" />
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Inspirational Nature Quote Banner */}
+      <section className="bg-[#243D2C] text-[#F7F5ED] py-20 px-4">
+        <div className="max-w-3xl mx-auto text-center">
+          <Sparkles className="w-6 h-6 text-[#A3B18A] mx-auto mb-6" />
+          <blockquote className="font-editorial italic text-3xl sm:text-4xl md:text-5xl font-normal leading-snug text-[#F7F5ED] mb-6">
+            “{QUOTES[quoteIdx].text}”
+          </blockquote>
+          <p className="text-xs uppercase tracking-[0.25em] text-[#A3B18A] mb-8">
+            — {QUOTES[quoteIdx].author}
+          </p>
+          <div className="flex items-center justify-center gap-2">
+            {QUOTES.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setQuoteIdx(i)}
+                aria-label={`Quote ${i + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  quoteIdx === i ? 'w-8 bg-[#A3B18A]' : 'w-2 bg-[#F7F5ED]/30 hover:bg-[#F7F5ED]/60'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <NewsletterSection />
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 2: ADVENTURES
+   ============================================================================ */
+function AdventuresPage({ onSelectAdventure }) {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const categories = ['All', 'Hiking & Trekking', 'Camping & Backpacking', 'Mountain Exploration'];
+
+  const filtered = useMemo(() => {
+    return ADVENTURES.filter((item) => {
+      const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+      const matchesSearch =
+        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+      return matchesCat && matchesSearch;
+    });
+  }, [selectedCategory, searchQuery]);
+
+  return (
+    <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      {/* Page Header */}
+      <div className="max-w-3xl mb-12">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          Trail Dispatches & Field Logs
+        </span>
+        <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] mt-2 mb-4">
+          Adventures in the Wild
+        </h1>
+        <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
+          Detailed trail notes, elevation profiles, gear reflections, and photo stories from ridge
+          traverses, forest camps, and mountain exploration.
+        </p>
+      </div>
+
+      {/* Filter & Search Bar */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-10 border-b border-[#243D2C]/15">
+        <div className="flex flex-wrap gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                selectedCategory === cat
+                  ? 'bg-[#243D2C] text-[#F7F5ED]'
+                  : 'bg-[#E8DFCA]/70 text-[#243D2C] hover:bg-[#E8DFCA]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full md:w-72">
+          <Search className="w-4 h-4 text-[#647653] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search trail or location..."
+            className="w-full pl-10 pr-4 py-2 rounded-full bg-white/80 border border-[#243D2C]/15 text-sm text-[#243D2C] placeholder:text-[#243D2C]/45 focus:outline-none focus:border-[#243D2C]"
+          />
+        </div>
+      </div>
+
+      {/* Adventures Grid */}
+      {filtered.length === 0 ? (
+        <div className="text-center py-16 bg-[#E8DFCA]/40 rounded-2xl">
+          <p className="font-editorial text-2xl text-[#243D2C] mb-2">No matching trail logs found</p>
+          <button
+            onClick={() => {
+              setSelectedCategory('All');
+              setSearchQuery('');
+            }}
+            className="text-sm font-semibold text-[#806044] underline"
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {filtered.map((adv) => (
+            <article
+              key={adv.id}
+              onClick={() => onSelectAdventure(adv)}
+              className="group cursor-pointer bg-white/85 rounded-2xl overflow-hidden border border-[#243D2C]/10 hover:border-[#243D2C]/30 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
+            >
+              <div className="relative h-72 overflow-hidden">
+                <img
+                  src={adv.coverImage}
+                  alt={adv.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/75 via-transparent to-transparent" />
+                <div className="absolute top-4 left-4 flex gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#243D2C]/90 text-[#F7F5ED] text-xs font-medium">
+                    {adv.category}
+                  </span>
+                  <span className="px-3 py-1 rounded-full bg-[#F7F5ED]/95 text-[#243D2C] text-xs font-semibold">
+                    {adv.difficulty}
+                  </span>
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#F7F5ED]">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <MapPin className="w-3.5 h-3.5 text-[#A3B18A]" />
+                    {adv.location}
+                  </span>
+                  <span className="bg-[#243D2C]/70 px-2.5 py-1 rounded-md">{adv.elevation}</span>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+                <div>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mb-3">
+                    {adv.title}
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#243D2C]/75 leading-relaxed mb-6">
+                    {adv.excerpt}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-[#243D2C]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#647653] font-medium">
+                  <div className="flex items-center gap-4">
+                    <span>Distance: {adv.distance}</span>
+                    <span>•</span>
+                    <span>{adv.duration}</span>
+                  </div>
+                  <span className="text-[#243D2C] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                    Open Journal Entry <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 3: CAMP & KITCHEN
+   ============================================================================ */
+function CampKitchenPage({ onSelectRecipe }) {
+  const [filterType, setFilterType] = useState('All');
+
+  const types = ['All', 'Campfire Recipes', 'Backpacking Meals', 'Outdoor Cooking', 'Campsite Setups'];
+
+  const filteredItems =
+    filterType === 'All'
+      ? RECIPES_AND_CAMP
+      : RECIPES_AND_CAMP.filter((item) => item.type === filterType);
+
+  return (
+    <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      {/* Header */}
+      <div className="max-w-3xl mb-12">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          Backcountry Provisions & Shelter Craft
+        </span>
+        <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] mt-2 mb-4">
+          Camp & Kitchen
+        </h1>
+        <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
+          From cast-iron garlic flatbreads blistered over hardwood coals to ultralight trail ramen
+          and rain-proof tarp kitchen setups. Click any card for interactive prep checklists.
+        </p>
+      </div>
+
+      {/* Category Filter */}
+      <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
+        {types.map((type) => (
+          <button
+            key={type}
+            onClick={() => setFilterType(type)}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+              filterType === type
+                ? 'bg-[#243D2C] text-[#F7F5ED]'
+                : 'bg-[#E8DFCA]/70 text-[#243D2C] hover:bg-[#E8DFCA]'
+            }`}
+          >
+            {type}
+          </button>
+        ))}
+      </div>
+
+      {/* Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+        {filteredItems.map((item) => (
+          <div
+            key={item.id}
+            onClick={() => onSelectRecipe(item)}
+            className="group cursor-pointer bg-white/85 rounded-2xl overflow-hidden border border-[#243D2C]/10 hover:border-[#806044]/40 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
+          >
+            <div className="relative h-64 overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#806044] text-[#F7F5ED] text-xs font-medium shadow-sm">
+                {item.type}
+              </span>
+            </div>
+
+            <div className="p-6 sm:p-8 flex-grow flex flex-col justify-between">
+              <div>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#647653] font-medium mb-2">
+                  <span className="flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" /> Prep: {item.prepTime}
+                  </span>
+                  <span>•</span>
+                  <span>Cook: {item.cookTime}</span>
+                  <span>•</span>
+                  <span>{item.heatSource}</span>
+                </div>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mb-3">
+                  {item.title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#243D2C]/75 leading-relaxed mb-6">
+                  {item.description}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#243D2C]/10 flex items-center justify-between text-xs font-semibold text-[#243D2C]">
+                <span>{item.ingredients.length} Provisions / Items</span>
+                <span className="inline-flex items-center gap-1 text-[#806044] group-hover:translate-x-1 transition-transform">
+                  Open Recipe & Checklist <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Camping Essentials Quick Reference */}
+      <div className="rounded-3xl bg-[#243D2C] text-[#F7F5ED] p-8 sm:p-12">
+        <div className="max-w-2xl mb-8">
+          <span className="text-xs uppercase tracking-[0.25em] text-[#A3B18A] font-semibold">
+            Field Kit Philosophy
+          </span>
+          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold mt-2">
+            Backcountry Kitchen Essentials
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            {
+              title: 'Heat & Ember Control',
+              detail: 'Folding titanium wood stove for twigs plus a compact piezo canister burner for wet mornings.',
+            },
+            {
+              title: 'Cookware Trio',
+              detail: '750ml titanium pot, seasoned 8-inch carbon steel skillet, and long-handled spork.',
+            },
+            {
+              title: 'Water & Brew',
+              detail: '0.1-micron hollow-fiber squeeze filter, collapsible dripper, and airtight coffee canister.',
+            },
+            {
+              title: 'Leave No Trace',
+              detail: 'Silicone scraper, biodegradable soap used 60m from streams, and odor-proof pack-out bags.',
+            },
+          ].map((kit, idx) => (
+            <div key={idx} className="p-5 rounded-2xl bg-[#F7F5ED]/10 border border-[#F7F5ED]/15">
+              <h3 className="font-editorial text-xl font-semibold text-[#E8DFCA] mb-2">
+                {kit.title}
+              </h3>
+              <p className="text-sm text-[#F7F5ED]/80 leading-relaxed">{kit.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 4: PHOTOGRAPHY (MASONRY + FULLSCREEN LIGHTBOX)
+   ============================================================================ */
+function PhotographyPage({ onOpenLightbox }) {
+  const [selectedCategory, setSelectedCategory] = useState('All');
+
+  const categories = [
+    'All',
+    'Mountains & Landscapes',
+    'Forests & Trails',
+    'Camping Moments',
+    'Sunrises & Sunsets',
+    'Rivers & Waterfalls',
+    'Wildlife & Nature',
+  ];
+
+  const filteredPhotos =
+    selectedCategory === 'All'
+      ? PHOTOGRAPHS
+      : PHOTOGRAPHS.filter((p) => p.category === selectedCategory);
+
+  return (
+    <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      {/* Header */}
+      <div className="max-w-3xl mb-10">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          Visual Archive
+        </span>
+        <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] mt-2 mb-4">
+          Nature & Landscape Photography
+        </h1>
+        <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
+          Natural light, quiet weather, and unhurried moments in the wild. Click any photograph to
+          inspect fullscreen with camera notes and keyboard navigation.
+        </p>
+      </div>
+
+      {/* Category Filter Pills */}
+      <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
+        {categories.map((cat) => (
+          <button
+            key={cat}
+            onClick={() => setSelectedCategory(cat)}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+              selectedCategory === cat
+                ? 'bg-[#243D2C] text-[#F7F5ED]'
+                : 'bg-[#E8DFCA]/70 text-[#243D2C] hover:bg-[#E8DFCA]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Masonry Columns */}
+      <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        {filteredPhotos.map((photo, index) => (
+          <figure
+            key={photo.id}
+            onClick={() => onOpenLightbox(filteredPhotos, index)}
+            className="break-inside-avoid group relative rounded-2xl overflow-hidden cursor-pointer bg-[#243D2C] shadow-sm hover:shadow-xl transition-all duration-300"
+          >
+            <img
+              src={photo.url}
+              alt={photo.title}
+              loading="lazy"
+              className="w-full h-auto block transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/90 via-[#243D2C]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-[#F7F5ED]">
+              <span className="text-[11px] uppercase tracking-widest text-[#A3B18A] font-semibold mb-1">
+                {photo.category}
+              </span>
+              <figcaption className="font-editorial text-2xl font-medium leading-tight mb-1">
+                {photo.title}
+              </figcaption>
+              <p className="text-xs text-[#E8DFCA]/90 mb-2">{photo.location}</p>
+              <span className="inline-block text-[11px] font-mono text-[#F7F5ED]/75 bg-[#243D2C]/70 px-2.5 py-1 rounded w-fit">
+                {photo.camera}
+              </span>
+            </div>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 5: CREATIVE CORNER
+   ============================================================================ */
+function CreativeCornerPage({ onSelectArt }) {
+  const [selectedMedium, setSelectedMedium] = useState('All');
+
+  const mediums = ['All', 'Paintings', 'Nature Sketches', 'Landscape Art', 'Creative Projects'];
+
+  const filteredArt =
+    selectedMedium === 'All'
+      ? ARTWORKS
+      : ARTWORKS.filter((art) => art.category === selectedMedium);
+
+  return (
+    <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      {/* Header */}
+      <div className="max-w-3xl mb-12">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          Plein Air & Studio Works
+        </span>
+        <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] mt-2 mb-4">
+          Creative Corner
+        </h1>
+        <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
+          Nature-inspired paintings, trailside botanical sketches, landscape studies, and
+          illustrated field maps. Select any piece to read behind-the-scenes studio notes.
+        </p>
+      </div>
+
+      {/* Filter Bar */}
+      <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
+        {mediums.map((med) => (
+          <button
+            key={med}
+            onClick={() => setSelectedMedium(med)}
+            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+              selectedMedium === med
+                ? 'bg-[#243D2C] text-[#F7F5ED]'
+                : 'bg-[#E8DFCA]/70 text-[#243D2C] hover:bg-[#E8DFCA]'
+            }`}
+          >
+            {med}
+          </button>
+        ))}
+      </div>
+
+      {/* Artwork Showcase */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
+        {filteredArt.map((art) => (
+          <div
+            key={art.id}
+            onClick={() => onSelectArt(art)}
+            className="group cursor-pointer bg-[#E8DFCA]/45 rounded-3xl p-5 sm:p-7 border border-[#243D2C]/10 hover:border-[#243D2C]/30 transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col"
+          >
+            <div className="relative h-80 rounded-2xl overflow-hidden bg-white shadow-inner mb-6">
+              <img
+                src={art.image}
+                alt={art.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F7F5ED]/95 text-[#243D2C] text-xs font-semibold shadow-sm">
+                {art.category}
+              </span>
+            </div>
+
+            <div className="flex-grow flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs text-[#647653] font-medium mb-1">
+                  <span>{art.medium}</span>
+                  <span>{art.year}</span>
+                </div>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mb-3">
+                  {art.title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#243D2C]/80 leading-relaxed mb-4">
+                  {art.inspiration}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-[#243D2C]/10 flex items-center justify-between text-xs font-semibold text-[#806044]">
+                <span>Size: {art.dimensions}</span>
+                <span className="inline-flex items-center gap-1 text-[#243D2C]">
+                  Behind the Brushstrokes <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Field Sketching Kit Feature */}
+      <div className="rounded-3xl bg-[#E8DFCA]/70 border border-[#243D2C]/15 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-7">
+          <span className="text-xs uppercase tracking-[0.22em] text-[#806044] font-semibold">
+            Behind the Scenes
+          </span>
+          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1 mb-4">
+            What Rides in My Trail Sketchbook Pouch
+          </h2>
+          <p className="text-sm sm:text-base text-[#243D2C]/80 leading-relaxed mb-6">
+            Painting outdoors means packing light enough to carry up a 1,000-meter climb while
+            keeping pigments vibrant and paper dry. Every field study begins with 15 minutes of
+            quiet observation before a single brushstroke touches the page.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs font-medium text-[#243D2C]">
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">300gsm Cold-Press Block</div>
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">Brass 12-Pan Watercolor Box</div>
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">Waterproof Sepia Fountain Pen</div>
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">Collapsible Travel Sable Brush</div>
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">Mini Sea Sponge & Bulldog Clips</div>
+            <div className="p-3 rounded-xl bg-[#F7F5ED]">Refillable Water Brush Pen</div>
+          </div>
+        </div>
+        <div className="lg:col-span-5">
+          <img
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80"
+            alt="Watercolor brushes and journal"
+            className="w-full h-64 sm:h-72 object-cover rounded-2xl shadow-md"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+   NEWSLETTER & FOOTER COMPONENTS
+   ============================================================================ */
+function NewsletterSection() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | subscribed
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setStatus('subscribed');
+    setEmail('');
+  };
+
+  return (
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 py-20">
+      <div className="rounded-3xl bg-[#E8DFCA] border border-[#243D2C]/15 p-8 sm:p-14 text-center shadow-sm">
+        <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+          Letters from the Trail
+        </span>
+        <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-[#243D2C] mt-2 mb-4">
+          Join the Field Notes Dispatch
+        </h2>
+        <p className="max-w-xl mx-auto text-sm sm:text-base text-[#243D2C]/80 leading-relaxed mb-8">
+          Occasional dispatches featuring new trail routes, campfire recipes, high-resolution
+          wallpapers, and studio watercolor releases. No noise—only wild inspiration.
+        </p>
+
+        {status === 'subscribed' ? (
+          <div className="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-[#243D2C] text-[#F7F5ED] text-sm font-medium animate-fade-in">
+            <CheckCircle2 className="w-5 h-5 text-[#A3B18A]" />
+            <span>
+              Welcome to TheSCAYWay! (Demo preview mode — connect Mailchimp, ConvertKit, or Buttondown
+              in production.)
+            </span>
+          </div>
+        ) : (
+          <form
+            onSubmit={handleSubmit}
+            className="max-w-md mx-auto flex flex-col sm:flex-row gap-3"
+          >
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@wilderness.com"
+              aria-label="Email address"
+              className="flex-grow px-5 py-3.5 rounded-full bg-[#F7F5ED] border border-[#243D2C]/20 text-sm text-[#243D2C] placeholder:text-[#243D2C]/45 focus:outline-none focus:border-[#243D2C]"
+            />
+            <button
+              type="submit"
+              className="px-7 py-3.5 rounded-full bg-[#243D2C] text-[#F7F5ED] font-semibold text-sm hover:bg-[#647653] transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              <span>Subscribe</span>
+              <Send className="w-3.5 h-3.5" />
+            </button>
+          </form>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Footer({ onNavigate }) {
+  return (
+    <footer className="bg-[#243D2C] text-[#F7F5ED] border-t border-[#F7F5ED]/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#F7F5ED]/15">
+          {/* Brand */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-9 h-9 rounded-full bg-[#A3B18A]/20 flex items-center justify-center">
+                <Compass className="w-5 h-5 text-[#A3B18A]" />
+              </span>
+              <span className="font-editorial text-2xl font-bold tracking-tight">TheSCAYWay</span>
+            </div>
+            <p className="font-editorial italic text-xl text-[#E8DFCA] mb-3">
+              “Find Your Way. Follow the Wild.”
+            </p>
+            <p className="text-sm text-[#F7F5ED]/70 max-w-sm leading-relaxed">
+              An outdoor adventure journal, campfire kitchen notebook, photography portfolio, and
+              creative art collection built for lovers of wild landscapes.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div className="md:col-span-4">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#A3B18A] font-semibold mb-4">
+              Explore Pages
+            </h3>
+            <ul className="space-y-2.5 text-sm text-[#F7F5ED]/80">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <button
+                    onClick={() => onNavigate(item.id)}
+                    className="hover:text-[#A3B18A] transition-colors"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Social & Field Info */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs uppercase tracking-[0.2em] text-[#A3B18A] font-semibold mb-4">
+              Follow the Journey
+            </h3>
+            <div className="flex items-center gap-3 mb-5">
+              <a
+                href={SITE_META.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={SITE_META.socials.youtube}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href={SITE_META.socials.pinterest}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Pinterest"
+                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+              >
+                <Share2 className="w-4 h-4" />
+              </a>
+            </div>
+            <p className="text-xs text-[#F7F5ED]/60 leading-relaxed">
+              Leave No Trace • Pack In, Pack Out • Tread Lightly
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#F7F5ED]/60 gap-4">
+          <p>© {new Date().getFullYear()} TheSCAYWay. All rights reserved.</p>
+          <p>Crafted with earthy tones & mountain air.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ============================================================================
+   MODALS & LIGHTBOXES
+   ============================================================================ */
+function AdventureModal({ adventure, onClose }) {
+  const [activePhoto, setActivePhoto] = useState(0);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#243D2C]/15 animate-fade-in"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative h-72 sm:h-96 bg-[#243D2C]">
+          <img
+            src={adventure.gallery[activePhoto]}
+            alt={adventure.title}
+            className="w-full h-full object-cover"
+          />
+          <button
+            onClick={onClose}
+            aria-label="Close modal"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#243D2C]/85 text-[#F7F5ED] flex items-center justify-center hover:bg-[#243D2C]"
+          >
+            <X className="w-5 h-5" />
+          </button>
+
+          {adventure.gallery.length > 1 && (
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+              <div className="flex gap-2">
+                {adventure.gallery.map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActivePhoto(i)}
+                    className={`w-12 h-9 rounded-lg overflow-hidden border-2 transition-all ${
+                      activePhoto === i ? 'border-[#A3B18A] scale-105' : 'border-white/50 opacity-75'
+                    }`}
+                  >
+                    <img src={img} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+              <span className="px-3 py-1 rounded-full bg-[#243D2C]/80 text-[#F7F5ED] text-xs">
+                Photo {activePhoto + 1} / {adventure.gallery.length}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="p-6 sm:p-10">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#806044] mb-2">
+            <span>{adventure.category}</span>
+            <span>•</span>
+            <span>{adventure.location}</span>
+          </div>
+          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mb-6">
+            {adventure.title}
+          </h2>
+
+          {/* Telemetry Bar */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#E8DFCA]/65 mb-8 text-xs">
+            <div>
+              <span className="block text-[#647653]">Elevation</span>
+              <strong className="text-sm text-[#243D2C]">{adventure.elevation}</strong>
+            </div>
+            <div>
+              <span className="block text-[#647653]">Distance</span>
+              <strong className="text-sm text-[#243D2C]">{adventure.distance}</strong>
+            </div>
+            <div>
+              <span className="block text-[#647653]">Difficulty</span>
+              <strong className="text-sm text-[#243D2C]">{adventure.difficulty}</strong>
+            </div>
+            <div>
+              <span className="block text-[#647653]">Season</span>
+              <strong className="text-sm text-[#243D2C]">{adventure.season}</strong>
+            </div>
+          </div>
+
+          <div className="space-y-4 text-[#243D2C]/85 text-base leading-relaxed mb-8">
+            {adventure.story.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#243D2C] text-[#F7F5ED] text-sm">
+            <strong className="text-[#A3B18A] block text-xs uppercase tracking-wider mb-1">
+              Key Pack & Field Notes
+            </strong>
+            {adventure.gearNotes}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RecipeModal({ recipe, checkedIngredients, onToggleIngredient, onClose }) {
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#243D2C]/15 animate-fade-in"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative h-64 sm:h-80">
+          <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
+          <button
+            onClick={onClose}
+            aria-label="Close modal"
+            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#243D2C]/85 text-[#F7F5ED] flex items-center justify-center"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <div className="p-6 sm:p-10">
+          <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+            {recipe.type} • {recipe.heatSource}
+          </span>
+          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1 mb-4">
+            {recipe.title}
+          </h2>
+          <p className="text-[#243D2C]/80 text-base mb-8">{recipe.description}</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            {/* Interactive Ingredients Checklist */}
+            <div className="md:col-span-5 bg-[#E8DFCA]/60 p-5 rounded-2xl">
+              <h3 className="font-editorial text-2xl font-semibold mb-3">
+                Provisions Checklist
+              </h3>
+              <p className="text-xs text-[#647653] mb-4">Tap items as you pack or prep:</p>
+              <ul className="space-y-2.5">
+                {recipe.ingredients.map((ing, idx) => {
+                  const checked = !!checkedIngredients[`${recipe.id}-${idx}`];
+                  return (
+                    <li
+                      key={idx}
+                      onClick={() => onToggleIngredient(recipe.id, idx)}
+                      className={`cursor-pointer text-sm flex items-start gap-2.5 p-2 rounded-lg transition-colors ${
+                        checked
+                          ? 'line-through text-[#243D2C]/45 bg-[#F7F5ED]/50'
+                          : 'text-[#243D2C] hover:bg-[#F7F5ED]/80'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => {}}
+                        className="mt-1 accent-[#243D2C]"
+                      />
+                      <span>{ing}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Method */}
+            <div className="md:col-span-7">
+              <h3 className="font-editorial text-2xl font-semibold mb-4">Camp Method</h3>
+              <ol className="space-y-4">
+                {recipe.steps.map((step, idx) => (
+                  <li key={idx} className="flex gap-3.5 text-sm sm:text-base leading-relaxed">
+                    <span className="w-7 h-7 rounded-full bg-[#243D2C] text-[#F7F5ED] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span className="text-[#243D2C]/85">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PhotoLightbox({ items, currentIndex, onClose, onPrev, onNext }) {
+  const photo = items[currentIndex];
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-[#18291E]/95 backdrop-blur-md flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <button
+        onClick={onClose}
+        aria-label="Close lightbox"
+        className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+      >
+        <X className="w-6 h-6" />
+      </button>
+
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onPrev();
+        }}
+        aria-label="Previous photo"
+        className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+
+      <div
+        className="max-w-5xl w-full flex flex-col items-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <img
+          src={photo.url}
+          alt={photo.title}
+          className="max-h-[75vh] w-auto rounded-xl shadow-2xl object-contain"
+        />
+        <div className="mt-5 text-center text-[#F7F5ED] max-w-2xl">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#A3B18A]">
+            {photo.category} • {photo.location} ({currentIndex + 1} of {items.length})
+          </span>
+          <h3 className="font-editorial text-2xl sm:text-3xl font-medium mt-1">{photo.title}</h3>
+          <p className="text-sm text-[#E8DFCA]/85 mt-1">{photo.caption}</p>
+          <p className="text-xs font-mono text-[#A3B18A] mt-2">{photo.camera}</p>
+        </div>
+      </div>
+
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onNext();
+        }}
+        aria-label="Next photo"
+        className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
+    </div>
+  );
+}
+
+function ArtworkModal({ artwork, onClose }) {
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      onClick={onClose}
+    >
+      <div
+        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#243D2C]/15 animate-fade-in grid grid-cols-1 md:grid-cols-12"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="md:col-span-6 bg-[#E8DFCA] flex items-center justify-center p-4">
+          <img
+            src={artwork.image}
+            alt={artwork.title}
+            className="w-full max-h-[70vh] object-cover rounded-2xl shadow-md"
+          />
+        </div>
+        <div className="md:col-span-6 p-6 sm:p-9 flex flex-col justify-between relative">
+          <button
+            onClick={onClose}
+            aria-label="Close modal"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#E8DFCA] text-[#243D2C] flex items-center justify-center hover:bg-[#243D2C] hover:text-[#F7F5ED]"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          <div>
+            <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+              {artwork.category} • {artwork.year}
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1 mb-2">
+              {artwork.title}
+            </h2>
+            <p className="text-xs text-[#647653] font-medium mb-6">
+              {artwork.medium} • {artwork.dimensions}
+            </p>
+
+            <div className="space-y-5">
+              <div>
+                <h3 className="text-xs uppercase tracking-wider font-bold text-[#243D2C] mb-1">
+                  Field Inspiration
+                </h3>
+                <p className="text-sm text-[#243D2C]/80 leading-relaxed">{artwork.inspiration}</p>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#E8DFCA]/65">
+                <h3 className="text-xs uppercase tracking-wider font-bold text-[#806044] mb-1">
+                  Behind the Scenes & Technique
+                </h3>
+                <p className="text-sm text-[#243D2C]/85 leading-relaxed">
+                  {artwork.behindTheScenes}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
