@@ -1,32 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Compass,
-  Mountain,
-  Flame,
-  Camera,
-  Palette,
-  Menu,
-  X,
-  ArrowRight,
-  MapPin,
-  Clock,
-  ChevronLeft,
-  ChevronRight,
-  Search,
-  CheckCircle2,
-  Sparkles,
-  BookOpen,
-  Utensils,
-  Layers,
-  Send,
-  Instagram,
-  Youtube,
-  Share2,
-  Maximize2,
-  Filter,
-} from 'lucide-react';
-import {
   SITE_META,
   QUOTES,
   ADVENTURES,
@@ -34,6 +8,131 @@ import {
   PHOTOGRAPHS,
   ARTWORKS,
 } from './data/siteData';
+
+function Icon({ name, className = 'w-4 h-4' }) {
+  const icons = {
+    compass: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="12" cy="12" r="9" />
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+      </svg>
+    ),
+    mountain: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M8 3l4 8 5-5 5 15H2L8 3z" />
+      </svg>
+    ),
+    flame: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+      </svg>
+    ),
+    camera: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+    ),
+    palette: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+        <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </svg>
+    ),
+    menu: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    ),
+    x: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    ),
+    arrowRight: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+      </svg>
+    ),
+    arrowLeft: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+    ),
+    mapPin: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg>
+    ),
+    clock: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
+    ),
+    chevronLeft: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    ),
+    chevronRight: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    ),
+    search: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+    ),
+    check: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <polyline points="22 4 12 14.01 9 11.01" />
+      </svg>
+    ),
+    sparkles: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z" />
+        <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" />
+      </svg>
+    ),
+    send: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <line x1="22" y1="2" x2="11" y2="13" />
+        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+      </svg>
+    ),
+    share: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    ),
+    expand: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    ),
+  };
+  return icons[name] || null;
+}
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', title: 'TheSCAYWay — Find Your Way. Follow the Wild.' },
@@ -43,37 +142,93 @@ const NAV_ITEMS = [
   { id: 'creative-corner', label: 'Creative Corner', title: 'Creative Corner & Art Studio — TheSCAYWay' },
 ];
 
+function parseHashRoute() {
+  const raw = (window.location.hash || '').replace(/^#\/?/, '');
+  if (!raw) return { page: 'home', postId: null };
+  const [pagePart, idPart] = raw.split('/');
+  const validPages = NAV_ITEMS.map((n) => n.id);
+  const page = validPages.includes(pagePart) ? pagePart : 'home';
+  return { page, postId: idPart || null };
+}
+
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
+  const initialRoute = parseHashRoute();
+  const [activePage, setActivePage] = useState(initialRoute.page);
+  const [activePostId, setActivePostId] = useState(initialRoute.postId);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Interactive Modal States
-  const [selectedAdventure, setSelectedAdventure] = useState(null);
-  const [selectedRecipe, setSelectedRecipe] = useState(null);
   const [checkedIngredients, setCheckedIngredients] = useState({});
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [lightboxItems, setLightboxItems] = useState([]);
-  const [selectedArt, setSelectedArt] = useState(null);
+  const [copiedLink, setCopiedLink] = useState(false);
 
-  // Update page title & scroll to top on navigation
+  const navigateTo = (page, postId = null) => {
+    setActivePage(page);
+    setActivePostId(postId);
+    const nextHash = postId ? `#/${page}/${postId}` : page === 'home' ? '' : `#/${page}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash || window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileMenuOpen(false);
+    setCopiedLink(false);
+  };
+
   useEffect(() => {
+    const onHashOrPop = () => {
+      const parsed = parseHashRoute();
+      setActivePage(parsed.page);
+      setActivePostId(parsed.postId);
+    };
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
+  }, []);
+
+  const selectedAdventure = useMemo(
+    () => (activePage === 'adventures' && activePostId ? ADVENTURES.find((a) => a.id === activePostId) || null : null),
+    [activePage, activePostId]
+  );
+
+  const selectedRecipe = useMemo(
+    () => (activePage === 'camp-kitchen' && activePostId ? RECIPES_AND_CAMP.find((r) => r.id === activePostId) || null : null),
+    [activePage, activePostId]
+  );
+
+  const selectedArt = useMemo(
+    () => (activePage === 'creative-corner' && activePostId ? ARTWORKS.find((art) => art.id === activePostId) || null : null),
+    [activePage, activePostId]
+  );
+
+  useEffect(() => {
+    if (selectedAdventure) {
+      document.title = `${selectedAdventure.title} — TheSCAYWay`;
+      return;
+    }
+    if (selectedRecipe) {
+      document.title = `${selectedRecipe.title} — Camp & Kitchen | TheSCAYWay`;
+      return;
+    }
+    if (selectedArt) {
+      document.title = `${selectedArt.title} — Creative Corner | TheSCAYWay`;
+      return;
+    }
     const current = NAV_ITEMS.find((item) => item.id === activePage);
     if (current) {
       document.title = current.title;
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setMobileMenuOpen(false);
-  }, [activePage]);
+  }, [activePage, selectedAdventure, selectedRecipe, selectedArt]);
 
-  // Sticky navbar elevation on scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 32);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Keyboard navigation for Photo Lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
     const handleKeyDown = (e) => {
@@ -99,9 +254,16 @@ export default function App() {
     setCheckedIngredients((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const handleCopyPostLink = () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+    }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5ED] text-[#243D2C] paper-grain selection:bg-[#A3B18A]/40">
-      {/* ==================== STICKY NAVIGATION ==================== */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           scrolled
@@ -110,13 +272,12 @@ export default function App() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Brand Logo */}
           <button
-            onClick={() => setActivePage('home')}
+            onClick={() => navigateTo('home')}
             className="flex items-center gap-3 text-left group focus:outline-none"
           >
             <span className="w-10 h-10 rounded-full bg-[#243D2C] text-[#F7F5ED] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-sm">
-              <Compass className="w-5 h-5 text-[#A3B18A]" />
+              <Icon name="compass" className="w-5 h-5 text-[#A3B18A]" />
             </span>
             <div>
               <span className="block font-editorial text-2xl font-bold tracking-tight text-[#243D2C] leading-none">
@@ -128,14 +289,13 @@ export default function App() {
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.id;
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActivePage(item.id)}
+                  onClick={() => navigateTo(item.id)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-[#243D2C] text-[#F7F5ED] shadow-sm'
@@ -148,17 +308,15 @@ export default function App() {
             })}
           </nav>
 
-          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden p-2 rounded-xl text-[#243D2C] hover:bg-[#E8DFCA]/70 transition-colors"
             aria-label="Toggle Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <Icon name={mobileMenuOpen ? 'x' : 'menu'} className="w-6 h-6" />
           </button>
         </div>
 
-        {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#F7F5ED] border-b border-[#243D2C]/15 px-4 pt-3 pb-6 space-y-2 animate-fade-in">
             {NAV_ITEMS.map((item) => {
@@ -166,7 +324,7 @@ export default function App() {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActivePage(item.id)}
+                  onClick={() => navigateTo(item.id)}
                   className={`w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors flex items-center justify-between ${
                     isActive
                       ? 'bg-[#243D2C] text-[#F7F5ED]'
@@ -174,7 +332,7 @@ export default function App() {
                   }`}
                 >
                   <span>{item.label}</span>
-                  <ArrowRight className="w-4 h-4 opacity-70" />
+                  <Icon name="arrowRight" className="w-4 h-4 opacity-70" />
                 </button>
               );
             })}
@@ -182,48 +340,58 @@ export default function App() {
         )}
       </header>
 
-      {/* ==================== MAIN PAGE CONTENT ==================== */}
       <main className="flex-grow">
         {activePage === 'home' && (
-          <HomePage
-            onNavigate={setActivePage}
-            onSelectAdventure={setSelectedAdventure}
-            onOpenLightbox={openLightbox}
-          />
+          <HomePage onNavigate={navigateTo} onOpenLightbox={openLightbox} />
         )}
-        {activePage === 'adventures' && (
-          <AdventuresPage onSelectAdventure={setSelectedAdventure} />
-        )}
-        {activePage === 'camp-kitchen' && (
-          <CampKitchenPage onSelectRecipe={setSelectedRecipe} />
-        )}
+
+        {activePage === 'adventures' &&
+          (selectedAdventure ? (
+            <AdventureDetailPage
+              adventure={selectedAdventure}
+              onBack={() => navigateTo('adventures')}
+              onSelectAdventure={(id) => navigateTo('adventures', id)}
+              onCopyLink={handleCopyPostLink}
+              copiedLink={copiedLink}
+            />
+          ) : (
+            <AdventuresPage onSelectAdventure={(id) => navigateTo('adventures', id)} />
+          ))}
+
+        {activePage === 'camp-kitchen' &&
+          (selectedRecipe ? (
+            <RecipeDetailPage
+              recipe={selectedRecipe}
+              checkedIngredients={checkedIngredients}
+              onToggleIngredient={toggleIngredient}
+              onBack={() => navigateTo('camp-kitchen')}
+              onSelectRecipe={(id) => navigateTo('camp-kitchen', id)}
+              onCopyLink={handleCopyPostLink}
+              copiedLink={copiedLink}
+            />
+          ) : (
+            <CampKitchenPage onSelectRecipe={(id) => navigateTo('camp-kitchen', id)} />
+          ))}
+
         {activePage === 'photography' && (
           <PhotographyPage onOpenLightbox={openLightbox} />
         )}
-        {activePage === 'creative-corner' && (
-          <CreativeCornerPage onSelectArt={setSelectedArt} />
-        )}
+
+        {activePage === 'creative-corner' &&
+          (selectedArt ? (
+            <ArtworkDetailPage
+              artwork={selectedArt}
+              onBack={() => navigateTo('creative-corner')}
+              onSelectArt={(id) => navigateTo('creative-corner', id)}
+              onCopyLink={handleCopyPostLink}
+              copiedLink={copiedLink}
+            />
+          ) : (
+            <CreativeCornerPage onSelectArt={(id) => navigateTo('creative-corner', id)} />
+          ))}
       </main>
 
-      {/* ==================== FOOTER ==================== */}
-      <Footer onNavigate={setActivePage} />
-
-      {/* ==================== INTERACTIVE MODALS ==================== */}
-      {selectedAdventure && (
-        <AdventureModal
-          adventure={selectedAdventure}
-          onClose={() => setSelectedAdventure(null)}
-        />
-      )}
-
-      {selectedRecipe && (
-        <RecipeModal
-          recipe={selectedRecipe}
-          checkedIngredients={checkedIngredients}
-          onToggleIngredient={toggleIngredient}
-          onClose={() => setSelectedRecipe(null)}
-        />
-      )}
+      <Footer onNavigate={(page) => navigateTo(page)} />
 
       {lightboxIndex !== null && lightboxItems[lightboxIndex] && (
         <PhotoLightbox
@@ -236,18 +404,11 @@ export default function App() {
           onNext={() => setLightboxIndex((lightboxIndex + 1) % lightboxItems.length)}
         />
       )}
-
-      {selectedArt && (
-        <ArtworkModal artwork={selectedArt} onClose={() => setSelectedArt(null)} />
-      )}
     </div>
   );
 }
 
-/* ============================================================================
-   PAGE 1: HOME
-   ============================================================================ */
-function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
+function HomePage({ onNavigate, onOpenLightbox }) {
   const [quoteIdx, setQuoteIdx] = useState(0);
 
   const pillars = [
@@ -255,7 +416,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
       page: 'adventures',
       title: 'Adventures & Trails',
       desc: 'High-altitude ridge traverses, misty pine camps, and field dispatches from the backcountry.',
-      icon: Mountain,
+      icon: 'mountain',
       image: ADVENTURES[0].coverImage,
       tag: 'Explore Trails',
     },
@@ -263,7 +424,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
       page: 'camp-kitchen',
       title: 'Camp & Kitchen',
       desc: 'Cast-iron ember cooking, ultralight trail ramen, morning pour-overs, and tarp setups.',
-      icon: Flame,
+      icon: 'flame',
       image: RECIPES_AND_CAMP[0].image,
       tag: 'View Recipes',
     },
@@ -271,7 +432,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
       page: 'photography',
       title: 'Nature Photography',
       desc: 'Quiet frames of alpine alpenglow, cathedral forests, cascading gorges, and starlit camps.',
-      icon: Camera,
+      icon: 'camera',
       image: PHOTOGRAPHS[2].url,
       tag: 'Open Gallery',
     },
@@ -279,7 +440,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
       page: 'creative-corner',
       title: 'Creative Corner',
       desc: 'Plein air watercolors, sepia field sketches, landscape oils, and hand-drawn trail maps.',
-      icon: Palette,
+      icon: 'palette',
       image: ARTWORKS[0].image,
       tag: 'Enter Studio',
     },
@@ -287,7 +448,6 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
 
   return (
     <div className="animate-fade-in">
-      {/* Full-Screen Nature Hero */}
       <section className="relative min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#243D2C]">
         <img
           src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2000&q=85"
@@ -298,7 +458,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-[#F7F5ED] py-20">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F7F5ED]/15 backdrop-blur-md border border-[#F7F5ED]/25 text-xs uppercase tracking-[0.25em] text-[#E8DFCA] mb-6">
-            <Compass className="w-3.5 h-3.5 text-[#A3B18A]" />
+            <Icon name="compass" className="w-3.5 h-3.5 text-[#A3B18A]" />
             Field Journal & Creative Portfolio
           </span>
           <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] mb-6">
@@ -316,7 +476,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
               className="px-7 py-3.5 rounded-full bg-[#A3B18A] text-[#243D2C] font-semibold text-sm tracking-wide hover:bg-[#F7F5ED] transition-all duration-300 shadow-lg flex items-center gap-2"
             >
               Read Trail Dispatches
-              <ArrowRight className="w-4 h-4" />
+              <Icon name="arrowRight" className="w-4 h-4" />
             </button>
             <button
               onClick={() => onNavigate('photography')}
@@ -328,7 +488,6 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
         </div>
       </section>
 
-      {/* Editorial Introduction */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-20 text-center">
         <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
           The Ethos
@@ -344,7 +503,6 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
         </p>
       </section>
 
-      {/* Featured Categories (4 Pillars) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="flex items-end justify-between mb-10">
           <div>
@@ -358,44 +516,40 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.page}
-                onClick={() => onNavigate(item.page)}
-                className="group cursor-pointer rounded-2xl overflow-hidden bg-[#E8DFCA]/45 border border-[#243D2C]/10 hover:border-[#243D2C]/30 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md flex flex-col"
-              >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/70 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#F7F5ED]/90 text-[#243D2C] flex items-center justify-center shadow-sm">
-                    <Icon className="w-4 h-4 text-[#243D2C]" />
-                  </span>
-                </div>
-                <div className="p-6 flex-grow flex flex-col justify-between">
-                  <div>
-                    <h3 className="font-editorial text-2xl font-semibold text-[#243D2C] mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#243D2C]/75 leading-relaxed mb-5">{item.desc}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#806044] group-hover:text-[#243D2C] transition-colors">
-                    {item.tag}
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </div>
+          {pillars.map((item) => (
+            <div
+              key={item.page}
+              onClick={() => onNavigate(item.page)}
+              className="group cursor-pointer rounded-2xl overflow-hidden bg-[#E8DFCA]/45 border border-[#243D2C]/10 hover:border-[#243D2C]/30 transition-all duration-300 hover:-translate-y-1 shadow-sm hover:shadow-md flex flex-col"
+            >
+              <div className="relative h-56 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/70 via-transparent to-transparent" />
+                <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#F7F5ED]/90 text-[#243D2C] flex items-center justify-center shadow-sm">
+                  <Icon name={item.icon} className="w-4 h-4 text-[#243D2C]" />
+                </span>
               </div>
-            );
-          })}
+              <div className="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 className="font-editorial text-2xl font-semibold text-[#243D2C] mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#243D2C]/75 leading-relaxed mb-5">{item.desc}</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#806044] group-hover:text-[#243D2C] transition-colors">
+                  {item.tag}
+                  <Icon name="arrowRight" className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Featured Adventures Strip */}
       <section className="bg-[#E8DFCA]/55 border-y border-[#243D2C]/10 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -411,7 +565,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
               onClick={() => onNavigate('adventures')}
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#243D2C] hover:text-[#806044] transition-colors"
             >
-              View All Expeditions <ArrowRight className="w-4 h-4" />
+              View All Expeditions <Icon name="arrowRight" className="w-4 h-4" />
             </button>
           </div>
 
@@ -419,7 +573,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
             {ADVENTURES.slice(0, 2).map((adv) => (
               <article
                 key={adv.id}
-                onClick={() => onSelectAdventure(adv)}
+                onClick={() => onNavigate('adventures', adv.id)}
                 className="group cursor-pointer bg-[#F7F5ED] rounded-2xl overflow-hidden border border-[#243D2C]/10 shadow-sm hover:shadow-md transition-all duration-300 grid grid-cols-1 md:grid-cols-12"
               >
                 <div className="md:col-span-5 relative h-64 md:h-auto overflow-hidden">
@@ -435,7 +589,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
                 <div className="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 text-xs text-[#647653] font-medium mb-2">
-                      <MapPin className="w-3.5 h-3.5" />
+                      <Icon name="mapPin" className="w-3.5 h-3.5" />
                       <span>{adv.location}</span>
                       <span>•</span>
                       <span>{adv.elevation}</span>
@@ -450,7 +604,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
                       {adv.distance} • {adv.duration}
                     </span>
                     <span className="font-semibold text-[#243D2C] flex items-center gap-1">
-                      Read Story <ArrowRight className="w-3.5 h-3.5" />
+                      Read Post <Icon name="arrowRight" className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -460,7 +614,6 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
         </div>
       </section>
 
-      {/* Photography Highlights */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
@@ -475,7 +628,7 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
             onClick={() => onNavigate('photography')}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#243D2C] hover:text-[#806044] transition-colors"
           >
-            Enter Full Masonry Portfolio <ArrowRight className="w-4 h-4" />
+            Enter Full Masonry Portfolio <Icon name="arrowRight" className="w-4 h-4" />
           </button>
         </div>
 
@@ -499,17 +652,16 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
                 <h3 className="font-editorial text-xl font-medium leading-snug">{photo.title}</h3>
               </div>
               <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#F7F5ED]/20 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-4 h-4" />
+                <Icon name="expand" className="w-4 h-4" />
               </span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Inspirational Nature Quote Banner */}
       <section className="bg-[#243D2C] text-[#F7F5ED] py-20 px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <Sparkles className="w-6 h-6 text-[#A3B18A] mx-auto mb-6" />
+          <Icon name="sparkles" className="w-6 h-6 text-[#A3B18A] mx-auto mb-6" />
           <blockquote className="font-editorial italic text-3xl sm:text-4xl md:text-5xl font-normal leading-snug text-[#F7F5ED] mb-6">
             “{QUOTES[quoteIdx].text}”
           </blockquote>
@@ -531,15 +683,11 @@ function HomePage({ onNavigate, onSelectAdventure, onOpenLightbox }) {
         </div>
       </section>
 
-      {/* Newsletter Section */}
       <NewsletterSection />
     </div>
   );
 }
 
-/* ============================================================================
-   PAGE 2: ADVENTURES
-   ============================================================================ */
 function AdventuresPage({ onSelectAdventure }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -559,7 +707,6 @@ function AdventuresPage({ onSelectAdventure }) {
 
   return (
     <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      {/* Page Header */}
       <div className="max-w-3xl mb-12">
         <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
           Trail Dispatches & Field Logs
@@ -569,11 +716,11 @@ function AdventuresPage({ onSelectAdventure }) {
         </h1>
         <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
           Detailed trail notes, elevation profiles, gear reflections, and photo stories from ridge
-          traverses, forest camps, and mountain exploration.
+          traverses, forest camps, and mountain exploration. Click any adventure to open its own
+          dedicated post page.
         </p>
       </div>
 
-      {/* Filter & Search Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-10 border-b border-[#243D2C]/15">
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
@@ -592,7 +739,7 @@ function AdventuresPage({ onSelectAdventure }) {
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-[#647653] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Icon name="search" className="w-4 h-4 text-[#647653] absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
@@ -603,7 +750,6 @@ function AdventuresPage({ onSelectAdventure }) {
         </div>
       </div>
 
-      {/* Adventures Grid */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 bg-[#E8DFCA]/40 rounded-2xl">
           <p className="font-editorial text-2xl text-[#243D2C] mb-2">No matching trail logs found</p>
@@ -622,7 +768,7 @@ function AdventuresPage({ onSelectAdventure }) {
           {filtered.map((adv) => (
             <article
               key={adv.id}
-              onClick={() => onSelectAdventure(adv)}
+              onClick={() => onSelectAdventure(adv.id)}
               className="group cursor-pointer bg-white/85 rounded-2xl overflow-hidden border border-[#243D2C]/10 hover:border-[#243D2C]/30 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
             >
               <div className="relative h-72 overflow-hidden">
@@ -642,7 +788,7 @@ function AdventuresPage({ onSelectAdventure }) {
                 </div>
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-[#F7F5ED]">
                   <span className="flex items-center gap-1.5 font-medium">
-                    <MapPin className="w-3.5 h-3.5 text-[#A3B18A]" />
+                    <Icon name="mapPin" className="w-3.5 h-3.5 text-[#A3B18A]" />
                     {adv.location}
                   </span>
                   <span className="bg-[#243D2C]/70 px-2.5 py-1 rounded-md">{adv.elevation}</span>
@@ -666,7 +812,7 @@ function AdventuresPage({ onSelectAdventure }) {
                     <span>{adv.duration}</span>
                   </div>
                   <span className="text-[#243D2C] font-semibold inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                    Open Journal Entry <ArrowRight className="w-3.5 h-3.5" />
+                    Open Post Page <Icon name="arrowRight" className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </div>
@@ -678,9 +824,126 @@ function AdventuresPage({ onSelectAdventure }) {
   );
 }
 
-/* ============================================================================
-   PAGE 3: CAMP & KITCHEN
-   ============================================================================ */
+function AdventureDetailPage({ adventure, onBack, onSelectAdventure, onCopyLink, copiedLink }) {
+  const [activePhoto, setActivePhoto] = useState(0);
+  const currentIdx = ADVENTURES.findIndex((a) => a.id === adventure.id);
+  const nextAdventure = ADVENTURES[(currentIdx + 1) % ADVENTURES.length];
+
+  return (
+    <article className="animate-fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8DFCA]/80 hover:bg-[#E8DFCA] text-sm font-medium text-[#243D2C] transition-colors"
+        >
+          <Icon name="arrowLeft" className="w-4 h-4" />
+          Back to All Adventures
+        </button>
+
+        <button
+          onClick={onCopyLink}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-[#243D2C]/15 hover:border-[#243D2C] text-xs font-semibold text-[#243D2C] transition-colors"
+        >
+          <Icon name="share" className="w-3.5 h-3.5" />
+          {copiedLink ? 'Post Link Copied!' : 'Copy Post Link'}
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#806044] mb-3">
+        <span>{adventure.category}</span>
+        <span>•</span>
+        <span>{adventure.location}</span>
+      </div>
+
+      <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] leading-tight mb-6">
+        {adventure.title}
+      </h1>
+
+      <div className="rounded-3xl overflow-hidden bg-[#243D2C] shadow-md mb-6">
+        <div className="relative h-72 sm:h-[460px]">
+          <img
+            src={adventure.gallery[activePhoto]}
+            alt={adventure.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        {adventure.gallery.length > 1 && (
+          <div className="p-4 bg-[#243D2C] flex items-center justify-between gap-4">
+            <div className="flex gap-2 overflow-x-auto">
+              {adventure.gallery.map((img, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActivePhoto(i)}
+                  className={`w-16 h-12 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                    activePhoto === i ? 'border-[#A3B18A]' : 'border-transparent opacity-65 hover:opacity-100'
+                  }`}
+                >
+                  <img src={img} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+            <span className="text-xs text-[#E8DFCA] shrink-0">
+              Photo {activePhoto + 1} of {adventure.gallery.length}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-2xl bg-[#E8DFCA]/65 border border-[#243D2C]/10 mb-10 text-xs">
+        <div>
+          <span className="block text-[#647653]">Elevation</span>
+          <strong className="text-sm text-[#243D2C]">{adventure.elevation}</strong>
+        </div>
+        <div>
+          <span className="block text-[#647653]">Distance</span>
+          <strong className="text-sm text-[#243D2C]">{adventure.distance}</strong>
+        </div>
+        <div>
+          <span className="block text-[#647653]">Difficulty</span>
+          <strong className="text-sm text-[#243D2C]">{adventure.difficulty}</strong>
+        </div>
+        <div>
+          <span className="block text-[#647653]">Season</span>
+          <strong className="text-sm text-[#243D2C]">{adventure.season}</strong>
+        </div>
+      </div>
+
+      <div className="space-y-6 text-[#243D2C]/90 text-base sm:text-lg leading-relaxed mb-10">
+        {adventure.story.map((paragraph, idx) => (
+          <p key={idx}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="p-6 rounded-2xl bg-[#243D2C] text-[#F7F5ED] text-sm mb-12">
+        <strong className="text-[#A3B18A] block text-xs uppercase tracking-wider mb-1.5">
+          Key Pack & Field Notes
+        </strong>
+        {adventure.gearNotes}
+      </div>
+
+      {nextAdventure && nextAdventure.id !== adventure.id && (
+        <div
+          onClick={() => {
+            setActivePhoto(0);
+            onSelectAdventure(nextAdventure.id);
+          }}
+          className="cursor-pointer group p-6 rounded-2xl bg-[#E8DFCA]/55 border border-[#243D2C]/15 hover:border-[#243D2C] transition-all flex items-center justify-between gap-4"
+        >
+          <div>
+            <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+              Next Trail Dispatch
+            </span>
+            <h2 className="font-editorial text-2xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mt-1">
+              {nextAdventure.title}
+            </h2>
+          </div>
+          <Icon name="arrowRight" className="w-5 h-5 text-[#243D2C] shrink-0 group-hover:translate-x-1 transition-transform" />
+        </div>
+      )}
+    </article>
+  );
+}
+
 function CampKitchenPage({ onSelectRecipe }) {
   const [filterType, setFilterType] = useState('All');
 
@@ -693,7 +956,6 @@ function CampKitchenPage({ onSelectRecipe }) {
 
   return (
     <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      {/* Header */}
       <div className="max-w-3xl mb-12">
         <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
           Backcountry Provisions & Shelter Craft
@@ -703,11 +965,10 @@ function CampKitchenPage({ onSelectRecipe }) {
         </h1>
         <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
           From cast-iron garlic flatbreads blistered over hardwood coals to ultralight trail ramen
-          and rain-proof tarp kitchen setups. Click any card for interactive prep checklists.
+          and rain-proof tarp kitchen setups. Click any card to open its dedicated recipe & setup page.
         </p>
       </div>
 
-      {/* Category Filter */}
       <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
         {types.map((type) => (
           <button
@@ -724,12 +985,11 @@ function CampKitchenPage({ onSelectRecipe }) {
         ))}
       </div>
 
-      {/* Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
         {filteredItems.map((item) => (
           <div
             key={item.id}
-            onClick={() => onSelectRecipe(item)}
+            onClick={() => onSelectRecipe(item.id)}
             className="group cursor-pointer bg-white/85 rounded-2xl overflow-hidden border border-[#243D2C]/10 hover:border-[#806044]/40 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col"
           >
             <div className="relative h-64 overflow-hidden">
@@ -747,7 +1007,7 @@ function CampKitchenPage({ onSelectRecipe }) {
               <div>
                 <div className="flex flex-wrap items-center gap-3 text-xs text-[#647653] font-medium mb-2">
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" /> Prep: {item.prepTime}
+                    <Icon name="clock" className="w-3.5 h-3.5" /> Prep: {item.prepTime}
                   </span>
                   <span>•</span>
                   <span>Cook: {item.cookTime}</span>
@@ -765,7 +1025,7 @@ function CampKitchenPage({ onSelectRecipe }) {
               <div className="pt-4 border-t border-[#243D2C]/10 flex items-center justify-between text-xs font-semibold text-[#243D2C]">
                 <span>{item.ingredients.length} Provisions / Items</span>
                 <span className="inline-flex items-center gap-1 text-[#806044] group-hover:translate-x-1 transition-transform">
-                  Open Recipe & Checklist <ArrowRight className="w-3.5 h-3.5" />
+                  Open Recipe Page <Icon name="arrowRight" className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>
@@ -773,7 +1033,6 @@ function CampKitchenPage({ onSelectRecipe }) {
         ))}
       </div>
 
-      {/* Camping Essentials Quick Reference */}
       <div className="rounded-3xl bg-[#243D2C] text-[#F7F5ED] p-8 sm:p-12">
         <div className="max-w-2xl mb-8">
           <span className="text-xs uppercase tracking-[0.25em] text-[#A3B18A] font-semibold">
@@ -815,9 +1074,111 @@ function CampKitchenPage({ onSelectRecipe }) {
   );
 }
 
-/* ============================================================================
-   PAGE 4: PHOTOGRAPHY (MASONRY + FULLSCREEN LIGHTBOX)
-   ============================================================================ */
+function RecipeDetailPage({ recipe, checkedIngredients, onToggleIngredient, onBack, onSelectRecipe, onCopyLink, copiedLink }) {
+  const currentIdx = RECIPES_AND_CAMP.findIndex((r) => r.id === recipe.id);
+  const nextRecipe = RECIPES_AND_CAMP[(currentIdx + 1) % RECIPES_AND_CAMP.length];
+
+  return (
+    <article className="animate-fade-in max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8DFCA]/80 hover:bg-[#E8DFCA] text-sm font-medium text-[#243D2C] transition-colors"
+        >
+          <Icon name="arrowLeft" className="w-4 h-4" />
+          Back to Camp & Kitchen
+        </button>
+
+        <button
+          onClick={onCopyLink}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-[#243D2C]/15 hover:border-[#243D2C] text-xs font-semibold text-[#243D2C] transition-colors"
+        >
+          <Icon name="share" className="w-3.5 h-3.5" />
+          {copiedLink ? 'Recipe Link Copied!' : 'Copy Recipe Link'}
+        </button>
+      </div>
+
+      <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+        {recipe.type} • {recipe.heatSource} • {recipe.servings}
+      </span>
+
+      <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] mt-1 mb-4">
+        {recipe.title}
+      </h1>
+
+      <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed mb-8">
+        {recipe.description}
+      </p>
+
+      <div className="rounded-3xl overflow-hidden h-72 sm:h-[420px] shadow-md mb-10">
+        <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+        <div className="md:col-span-5 bg-[#E8DFCA]/65 p-6 rounded-2xl border border-[#243D2C]/10 h-fit">
+          <h2 className="font-editorial text-2xl font-semibold mb-2">Provisions Checklist</h2>
+          <p className="text-xs text-[#647653] mb-4">Tap items as you pack or prep:</p>
+          <ul className="space-y-2.5">
+            {recipe.ingredients.map((ing, idx) => {
+              const checked = !!checkedIngredients[`${recipe.id}-${idx}`];
+              return (
+                <li
+                  key={idx}
+                  onClick={() => onToggleIngredient(recipe.id, idx)}
+                  className={`cursor-pointer text-sm flex items-start gap-2.5 p-2.5 rounded-lg transition-colors ${
+                    checked
+                      ? 'line-through text-[#243D2C]/45 bg-[#F7F5ED]/50'
+                      : 'text-[#243D2C] hover:bg-[#F7F5ED]/80'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => {}}
+                    className="mt-1 accent-[#243D2C]"
+                  />
+                  <span>{ing}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="md:col-span-7">
+          <h2 className="font-editorial text-3xl font-semibold mb-5">Camp Method</h2>
+          <ol className="space-y-5">
+            {recipe.steps.map((step, idx) => (
+              <li key={idx} className="flex gap-4 text-sm sm:text-base leading-relaxed">
+                <span className="w-7 h-7 rounded-full bg-[#243D2C] text-[#F7F5ED] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                  {idx + 1}
+                </span>
+                <span className="text-[#243D2C]/85">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      {nextRecipe && nextRecipe.id !== recipe.id && (
+        <div
+          onClick={() => onSelectRecipe(nextRecipe.id)}
+          className="cursor-pointer group p-6 rounded-2xl bg-[#E8DFCA]/55 border border-[#243D2C]/15 hover:border-[#243D2C] transition-all flex items-center justify-between gap-4"
+        >
+          <div>
+            <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+              Next Camp Entry
+            </span>
+            <h2 className="font-editorial text-2xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mt-1">
+              {nextRecipe.title}
+            </h2>
+          </div>
+          <Icon name="arrowRight" className="w-5 h-5 text-[#243D2C] shrink-0 group-hover:translate-x-1 transition-transform" />
+        </div>
+      )}
+    </article>
+  );
+}
+
 function PhotographyPage({ onOpenLightbox }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -838,7 +1199,6 @@ function PhotographyPage({ onOpenLightbox }) {
 
   return (
     <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      {/* Header */}
       <div className="max-w-3xl mb-10">
         <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
           Visual Archive
@@ -852,7 +1212,6 @@ function PhotographyPage({ onOpenLightbox }) {
         </p>
       </div>
 
-      {/* Category Filter Pills */}
       <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
         {categories.map((cat) => (
           <button
@@ -869,7 +1228,6 @@ function PhotographyPage({ onOpenLightbox }) {
         ))}
       </div>
 
-      {/* Masonry Columns */}
       <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
         {filteredPhotos.map((photo, index) => (
           <figure
@@ -902,9 +1260,6 @@ function PhotographyPage({ onOpenLightbox }) {
   );
 }
 
-/* ============================================================================
-   PAGE 5: CREATIVE CORNER
-   ============================================================================ */
 function CreativeCornerPage({ onSelectArt }) {
   const [selectedMedium, setSelectedMedium] = useState('All');
 
@@ -917,7 +1272,6 @@ function CreativeCornerPage({ onSelectArt }) {
 
   return (
     <div className="animate-fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-      {/* Header */}
       <div className="max-w-3xl mb-12">
         <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
           Plein Air & Studio Works
@@ -927,11 +1281,10 @@ function CreativeCornerPage({ onSelectArt }) {
         </h1>
         <p className="text-[#243D2C]/80 text-base sm:text-lg leading-relaxed">
           Nature-inspired paintings, trailside botanical sketches, landscape studies, and
-          illustrated field maps. Select any piece to read behind-the-scenes studio notes.
+          illustrated field maps. Select any piece to open its dedicated artwork & studio page.
         </p>
       </div>
 
-      {/* Filter Bar */}
       <div className="flex flex-wrap gap-2 pb-8 mb-10 border-b border-[#243D2C]/15">
         {mediums.map((med) => (
           <button
@@ -948,12 +1301,11 @@ function CreativeCornerPage({ onSelectArt }) {
         ))}
       </div>
 
-      {/* Artwork Showcase */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-16">
         {filteredArt.map((art) => (
           <div
             key={art.id}
-            onClick={() => onSelectArt(art)}
+            onClick={() => onSelectArt(art.id)}
             className="group cursor-pointer bg-[#E8DFCA]/45 rounded-3xl p-5 sm:p-7 border border-[#243D2C]/10 hover:border-[#243D2C]/30 transition-all duration-300 shadow-sm hover:shadow-lg flex flex-col"
           >
             <div className="relative h-80 rounded-2xl overflow-hidden bg-white shadow-inner mb-6">
@@ -984,7 +1336,7 @@ function CreativeCornerPage({ onSelectArt }) {
               <div className="pt-4 border-t border-[#243D2C]/10 flex items-center justify-between text-xs font-semibold text-[#806044]">
                 <span>Size: {art.dimensions}</span>
                 <span className="inline-flex items-center gap-1 text-[#243D2C]">
-                  Behind the Brushstrokes <ArrowRight className="w-3.5 h-3.5" />
+                  Open Artwork Page <Icon name="arrowRight" className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>
@@ -992,7 +1344,6 @@ function CreativeCornerPage({ onSelectArt }) {
         ))}
       </div>
 
-      {/* Field Sketching Kit Feature */}
       <div className="rounded-3xl bg-[#E8DFCA]/70 border border-[#243D2C]/15 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7">
           <span className="text-xs uppercase tracking-[0.22em] text-[#806044] font-semibold">
@@ -1027,12 +1378,94 @@ function CreativeCornerPage({ onSelectArt }) {
   );
 }
 
-/* ============================================================================
-   NEWSLETTER & FOOTER COMPONENTS
-   ============================================================================ */
+function ArtworkDetailPage({ artwork, onBack, onSelectArt, onCopyLink, copiedLink }) {
+  const currentIdx = ARTWORKS.findIndex((a) => a.id === artwork.id);
+  const nextArt = ARTWORKS[(currentIdx + 1) % ARTWORKS.length];
+
+  return (
+    <article className="animate-fade-in max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8DFCA]/80 hover:bg-[#E8DFCA] text-sm font-medium text-[#243D2C] transition-colors"
+        >
+          <Icon name="arrowLeft" className="w-4 h-4" />
+          Back to Creative Corner
+        </button>
+
+        <button
+          onClick={onCopyLink}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 border border-[#243D2C]/15 hover:border-[#243D2C] text-xs font-semibold text-[#243D2C] transition-colors"
+        >
+          <Icon name="share" className="w-3.5 h-3.5" />
+          {copiedLink ? 'Artwork Link Copied!' : 'Copy Artwork Link'}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-12">
+        <div className="lg:col-span-7 bg-[#E8DFCA]/65 rounded-3xl p-4 sm:p-6 border border-[#243D2C]/10">
+          <img
+            src={artwork.image}
+            alt={artwork.title}
+            className="w-full max-h-[75vh] object-cover rounded-2xl shadow-md"
+          />
+        </div>
+
+        <div className="lg:col-span-5">
+          <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+            {artwork.category} • {artwork.year}
+          </span>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-[#243D2C] mt-1 mb-3">
+            {artwork.title}
+          </h1>
+          <p className="text-xs text-[#647653] font-medium mb-6">
+            {artwork.medium} • {artwork.dimensions}
+          </p>
+
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-xs uppercase tracking-wider font-bold text-[#243D2C] mb-1.5">
+                Field Inspiration
+              </h2>
+              <p className="text-sm sm:text-base text-[#243D2C]/85 leading-relaxed">
+                {artwork.inspiration}
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-[#E8DFCA]/75 border border-[#243D2C]/10">
+              <h2 className="text-xs uppercase tracking-wider font-bold text-[#806044] mb-1.5">
+                Behind the Scenes & Technique
+              </h2>
+              <p className="text-sm sm:text-base text-[#243D2C]/85 leading-relaxed">
+                {artwork.behindTheScenes}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {nextArt && nextArt.id !== artwork.id && (
+        <div
+          onClick={() => onSelectArt(nextArt.id)}
+          className="cursor-pointer group p-6 rounded-2xl bg-[#E8DFCA]/55 border border-[#243D2C]/15 hover:border-[#243D2C] transition-all flex items-center justify-between gap-4"
+        >
+          <div>
+            <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
+              Next Studio Piece
+            </span>
+            <h2 className="font-editorial text-2xl font-semibold text-[#243D2C] group-hover:text-[#806044] transition-colors mt-1">
+              {nextArt.title}
+            </h2>
+          </div>
+          <Icon name="arrowRight" className="w-5 h-5 text-[#243D2C] shrink-0 group-hover:translate-x-1 transition-transform" />
+        </div>
+      )}
+    </article>
+  );
+}
+
 function NewsletterSection() {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | subscribed
+  const [status, setStatus] = useState('idle');
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -1057,7 +1490,7 @@ function NewsletterSection() {
 
         {status === 'subscribed' ? (
           <div className="inline-flex items-center gap-2.5 px-6 py-4 rounded-2xl bg-[#243D2C] text-[#F7F5ED] text-sm font-medium animate-fade-in">
-            <CheckCircle2 className="w-5 h-5 text-[#A3B18A]" />
+            <Icon name="check" className="w-5 h-5 text-[#A3B18A]" />
             <span>
               Welcome to TheSCAYWay! (Demo preview mode — connect Mailchimp, ConvertKit, or Buttondown
               in production.)
@@ -1082,7 +1515,7 @@ function NewsletterSection() {
               className="px-7 py-3.5 rounded-full bg-[#243D2C] text-[#F7F5ED] font-semibold text-sm hover:bg-[#647653] transition-colors flex items-center justify-center gap-2 shadow-sm"
             >
               <span>Subscribe</span>
-              <Send className="w-3.5 h-3.5" />
+              <Icon name="send" className="w-3.5 h-3.5" />
             </button>
           </form>
         )}
@@ -1096,11 +1529,10 @@ function Footer({ onNavigate }) {
     <footer className="bg-[#243D2C] text-[#F7F5ED] border-t border-[#F7F5ED]/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#F7F5ED]/15">
-          {/* Brand */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3 mb-4">
               <span className="w-9 h-9 rounded-full bg-[#A3B18A]/20 flex items-center justify-center">
-                <Compass className="w-5 h-5 text-[#A3B18A]" />
+                <Icon name="compass" className="w-5 h-5 text-[#A3B18A]" />
               </span>
               <span className="font-editorial text-2xl font-bold tracking-tight">TheSCAYWay</span>
             </div>
@@ -1113,7 +1545,6 @@ function Footer({ onNavigate }) {
             </p>
           </div>
 
-          {/* Navigation */}
           <div className="md:col-span-4">
             <h3 className="text-xs uppercase tracking-[0.2em] text-[#A3B18A] font-semibold mb-4">
               Explore Pages
@@ -1132,38 +1563,34 @@ function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          {/* Social & Field Info */}
           <div className="md:col-span-3">
             <h3 className="text-xs uppercase tracking-[0.2em] text-[#A3B18A] font-semibold mb-4">
               Follow the Journey
             </h3>
-            <div className="flex items-center gap-3 mb-5">
+            <div className="flex flex-wrap items-center gap-3 mb-5 text-xs">
               <a
                 href={SITE_META.socials.instagram}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Instagram"
-                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+                className="px-3 py-2 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] transition-colors"
               >
-                <Instagram className="w-4 h-4" />
+                Instagram
               </a>
               <a
                 href={SITE_META.socials.youtube}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="YouTube"
-                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+                className="px-3 py-2 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] transition-colors"
               >
-                <Youtube className="w-4 h-4" />
+                YouTube
               </a>
               <a
                 href={SITE_META.socials.pinterest}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Pinterest"
-                className="w-10 h-10 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] flex items-center justify-center transition-colors"
+                className="px-3 py-2 rounded-full bg-[#F7F5ED]/10 hover:bg-[#A3B18A] hover:text-[#243D2C] transition-colors"
               >
-                <Share2 className="w-4 h-4" />
+                Pinterest
               </a>
             </div>
             <p className="text-xs text-[#F7F5ED]/60 leading-relaxed">
@@ -1181,189 +1608,6 @@ function Footer({ onNavigate }) {
   );
 }
 
-/* ============================================================================
-   MODALS & LIGHTBOXES
-   ============================================================================ */
-function AdventureModal({ adventure, onClose }) {
-  const [activePhoto, setActivePhoto] = useState(0);
-
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-      onClick={onClose}
-    >
-      <div
-        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#243D2C]/15 animate-fade-in"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="relative h-72 sm:h-96 bg-[#243D2C]">
-          <img
-            src={adventure.gallery[activePhoto]}
-            alt={adventure.title}
-            className="w-full h-full object-cover"
-          />
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#243D2C]/85 text-[#F7F5ED] flex items-center justify-center hover:bg-[#243D2C]"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {adventure.gallery.length > 1 && (
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-              <div className="flex gap-2">
-                {adventure.gallery.map((img, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setActivePhoto(i)}
-                    className={`w-12 h-9 rounded-lg overflow-hidden border-2 transition-all ${
-                      activePhoto === i ? 'border-[#A3B18A] scale-105' : 'border-white/50 opacity-75'
-                    }`}
-                  >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-              <span className="px-3 py-1 rounded-full bg-[#243D2C]/80 text-[#F7F5ED] text-xs">
-                Photo {activePhoto + 1} / {adventure.gallery.length}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="p-6 sm:p-10">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#806044] mb-2">
-            <span>{adventure.category}</span>
-            <span>•</span>
-            <span>{adventure.location}</span>
-          </div>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mb-6">
-            {adventure.title}
-          </h2>
-
-          {/* Telemetry Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#E8DFCA]/65 mb-8 text-xs">
-            <div>
-              <span className="block text-[#647653]">Elevation</span>
-              <strong className="text-sm text-[#243D2C]">{adventure.elevation}</strong>
-            </div>
-            <div>
-              <span className="block text-[#647653]">Distance</span>
-              <strong className="text-sm text-[#243D2C]">{adventure.distance}</strong>
-            </div>
-            <div>
-              <span className="block text-[#647653]">Difficulty</span>
-              <strong className="text-sm text-[#243D2C]">{adventure.difficulty}</strong>
-            </div>
-            <div>
-              <span className="block text-[#647653]">Season</span>
-              <strong className="text-sm text-[#243D2C]">{adventure.season}</strong>
-            </div>
-          </div>
-
-          <div className="space-y-4 text-[#243D2C]/85 text-base leading-relaxed mb-8">
-            {adventure.story.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="p-4 rounded-2xl bg-[#243D2C] text-[#F7F5ED] text-sm">
-            <strong className="text-[#A3B18A] block text-xs uppercase tracking-wider mb-1">
-              Key Pack & Field Notes
-            </strong>
-            {adventure.gearNotes}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function RecipeModal({ recipe, checkedIngredients, onToggleIngredient, onClose }) {
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-      onClick={onClose}
-    >
-      <div
-        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#243D2C]/15 animate-fade-in"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="relative h-64 sm:h-80">
-          <img src={recipe.image} alt={recipe.title} className="w-full h-full object-cover" />
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#243D2C]/85 text-[#F7F5ED] flex items-center justify-center"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-6 sm:p-10">
-          <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
-            {recipe.type} • {recipe.heatSource}
-          </span>
-          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1 mb-4">
-            {recipe.title}
-          </h2>
-          <p className="text-[#243D2C]/80 text-base mb-8">{recipe.description}</p>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            {/* Interactive Ingredients Checklist */}
-            <div className="md:col-span-5 bg-[#E8DFCA]/60 p-5 rounded-2xl">
-              <h3 className="font-editorial text-2xl font-semibold mb-3">
-                Provisions Checklist
-              </h3>
-              <p className="text-xs text-[#647653] mb-4">Tap items as you pack or prep:</p>
-              <ul className="space-y-2.5">
-                {recipe.ingredients.map((ing, idx) => {
-                  const checked = !!checkedIngredients[`${recipe.id}-${idx}`];
-                  return (
-                    <li
-                      key={idx}
-                      onClick={() => onToggleIngredient(recipe.id, idx)}
-                      className={`cursor-pointer text-sm flex items-start gap-2.5 p-2 rounded-lg transition-colors ${
-                        checked
-                          ? 'line-through text-[#243D2C]/45 bg-[#F7F5ED]/50'
-                          : 'text-[#243D2C] hover:bg-[#F7F5ED]/80'
-                      }`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() => {}}
-                        className="mt-1 accent-[#243D2C]"
-                      />
-                      <span>{ing}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-
-            {/* Method */}
-            <div className="md:col-span-7">
-              <h3 className="font-editorial text-2xl font-semibold mb-4">Camp Method</h3>
-              <ol className="space-y-4">
-                {recipe.steps.map((step, idx) => (
-                  <li key={idx} className="flex gap-3.5 text-sm sm:text-base leading-relaxed">
-                    <span className="w-7 h-7 rounded-full bg-[#243D2C] text-[#F7F5ED] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span className="text-[#243D2C]/85">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function PhotoLightbox({ items, currentIndex, onClose, onPrev, onNext }) {
   const photo = items[currentIndex];
 
@@ -1377,7 +1621,7 @@ function PhotoLightbox({ items, currentIndex, onClose, onPrev, onNext }) {
         aria-label="Close lightbox"
         className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <X className="w-6 h-6" />
+        <Icon name="x" className="w-6 h-6" />
       </button>
 
       <button
@@ -1388,7 +1632,7 @@ function PhotoLightbox({ items, currentIndex, onClose, onPrev, onNext }) {
         aria-label="Previous photo"
         className="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <ChevronLeft className="w-6 h-6" />
+        <Icon name="chevronLeft" className="w-6 h-6" />
       </button>
 
       <div
@@ -1418,68 +1662,8 @@ function PhotoLightbox({ items, currentIndex, onClose, onPrev, onNext }) {
         aria-label="Next photo"
         className="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
       >
-        <ChevronRight className="w-6 h-6" />
+        <Icon name="chevronRight" className="w-6 h-6" />
       </button>
-    </div>
-  );
-}
-
-function ArtworkModal({ artwork, onClose }) {
-  return (
-    <div
-      className="fixed inset-0 z-50 bg-[#243D2C]/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-      onClick={onClose}
-    >
-      <div
-        className="bg-[#F7F5ED] text-[#243D2C] rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-[#243D2C]/15 animate-fade-in grid grid-cols-1 md:grid-cols-12"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="md:col-span-6 bg-[#E8DFCA] flex items-center justify-center p-4">
-          <img
-            src={artwork.image}
-            alt={artwork.title}
-            className="w-full max-h-[70vh] object-cover rounded-2xl shadow-md"
-          />
-        </div>
-        <div className="md:col-span-6 p-6 sm:p-9 flex flex-col justify-between relative">
-          <button
-            onClick={onClose}
-            aria-label="Close modal"
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#E8DFCA] text-[#243D2C] flex items-center justify-center hover:bg-[#243D2C] hover:text-[#F7F5ED]"
-          >
-            <X className="w-4 h-4" />
-          </button>
-
-          <div>
-            <span className="text-xs uppercase tracking-widest text-[#806044] font-semibold">
-              {artwork.category} • {artwork.year}
-            </span>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-1 mb-2">
-              {artwork.title}
-            </h2>
-            <p className="text-xs text-[#647653] font-medium mb-6">
-              {artwork.medium} • {artwork.dimensions}
-            </p>
-
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-xs uppercase tracking-wider font-bold text-[#243D2C] mb-1">
-                  Field Inspiration
-                </h3>
-                <p className="text-sm text-[#243D2C]/80 leading-relaxed">{artwork.inspiration}</p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#E8DFCA]/65">
-                <h3 className="text-xs uppercase tracking-wider font-bold text-[#806044] mb-1">
-                  Behind the Scenes & Technique
-                </h3>
-                <p className="text-sm text-[#243D2C]/85 leading-relaxed">
-                  {artwork.behindTheScenes}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
