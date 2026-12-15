@@ -9,6 +9,70 @@ import {
   ARTWORKS,
 } from './data/siteData';
 
+// ============================================================================
+// AUTHOR PROFILE CONFIG — Replace profileImage with './images/sofia.jpg' once
+// you upload Sofia's photo into public/images/
+// ============================================================================
+const AUTHOR_PROFILE = {
+  name: 'Sofia Soledad',
+  age: '13',
+  location: 'Philippines',
+  badge: 'About the Author • 13 • Philippines',
+  headline: 'Meet Sofia Soledad',
+  subtitle: 'Curious explorer, outdoor beginner, painter, and believer in weird & wonderful hobbies.',
+  profileImage: '', // Example: './images/sofia.jpg'
+  hobbies: [
+    {
+      title: 'Hiking & Exploring Nature',
+      tag: 'Trails & Fresh Air',
+      icon: 'mountain',
+      image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Stepping onto quiet trails, noticing mossy rocks and wild ferns, and discovering views you only earn on foot.',
+    },
+    {
+      title: 'Backpacking & Traveling',
+      tag: 'Pack Light, Go Far',
+      icon: 'compass',
+      image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Learning how to carry everything you need on your back and stay curious in unfamiliar places.',
+    },
+    {
+      title: 'Camping & Outdoor Adventures',
+      tag: 'Under the Pines',
+      icon: 'flame',
+      image: 'https://images.unsplash.com/photo-1510312305653-8ed4962ae754?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Pitching camp, listening to evening wind in the trees, and slowing down away from screens and schedules.',
+    },
+    {
+      title: 'Painting & Creative Expression',
+      tag: 'Sketchbooks & Color',
+      icon: 'palette',
+      image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Mixing colors, filling sketchbook pages with landscapes and nature studies, and making art just for the joy of it.',
+    },
+    {
+      title: 'Cooking & Food Experiments',
+      tag: 'Kitchen & Campfire',
+      icon: 'utensils',
+      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Trying new ingredients, testing simple recipes from scratch, and figuring out what tastes best after a long day outside.',
+    },
+    {
+      title: 'Playing Different Sports',
+      tag: 'Movement & Energy',
+      icon: 'activity',
+      image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80',
+      description:
+        'Staying active, picking up different sports, and enjoying the focus and teamwork that come with moving.',
+    },
+  ],
+};
+
 function Icon({ name, className = 'w-4 h-4' }) {
   const icons = {
     compass: (
@@ -40,6 +104,31 @@ function Icon({ name, className = 'w-4 h-4' }) {
         <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
         <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
         <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+      </svg>
+    ),
+    utensils: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+        <path d="M7 2v20" />
+        <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+      </svg>
+    ),
+    activity: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M4.93 4.93l14.14 14.14" />
+        <path d="M14.83 9.17l-5.66 5.66" />
+      </svg>
+    ),
+    heart: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+      </svg>
+    ),
+    user: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className}>
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+        <circle cx="12" cy="7" r="4" />
       </svg>
     ),
     menu: (
@@ -140,6 +229,7 @@ const NAV_ITEMS = [
   { id: 'camp-kitchen', label: 'Camp & Kitchen', title: 'Camp & Kitchen — TheSCAYWay' },
   { id: 'photography', label: 'Photography', title: 'Nature Photography Portfolio — TheSCAYWay' },
   { id: 'creative-corner', label: 'Creative Corner', title: 'Creative Corner & Art Studio — TheSCAYWay' },
+  { id: 'about', label: 'Meet Sofia', title: 'Meet Sofia Soledad — About the Author | TheSCAYWay' },
 ];
 
 function parseHashRoute() {
@@ -289,14 +379,14 @@ export default function App() {
             </div>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.id;
               return (
                 <button
                   key={item.id}
                   onClick={() => navigateTo(item.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                     isActive
                       ? 'bg-[#243D2C] text-[#F7F5ED] shadow-sm'
                       : 'text-[#243D2C]/80 hover:text-[#243D2C] hover:bg-[#E8DFCA]/70'
@@ -310,7 +400,7 @@ export default function App() {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-[#243D2C] hover:bg-[#E8DFCA]/70 transition-colors"
+            className="lg:hidden p-2 rounded-xl text-[#243D2C] hover:bg-[#E8DFCA]/70 transition-colors"
             aria-label="Toggle Menu"
           >
             <Icon name={mobileMenuOpen ? 'x' : 'menu'} className="w-6 h-6" />
@@ -318,7 +408,7 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#F7F5ED] border-b border-[#243D2C]/15 px-4 pt-3 pb-6 space-y-2 animate-fade-in">
+          <div className="lg:hidden bg-[#F7F5ED] border-b border-[#243D2C]/15 px-4 pt-3 pb-6 space-y-2 animate-fade-in">
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.id;
               return (
@@ -389,6 +479,8 @@ export default function App() {
           ) : (
             <CreativeCornerPage onSelectArt={(id) => navigateTo('creative-corner', id)} />
           ))}
+
+        {activePage === 'about' && <AboutAuthorPage onNavigate={navigateTo} />}
       </main>
 
       <Footer onNavigate={(page) => navigateTo(page)} />
@@ -408,6 +500,311 @@ export default function App() {
   );
 }
 
+/* ============================================================================
+   PAGE 6: ABOUT THE AUTHOR — MEET SOFIA SOLEDAD
+   ============================================================================ */
+function AboutAuthorPage({ onNavigate }) {
+  return (
+    <div className="animate-fade-in">
+      {/* A. HERO SECTION — MEET THE AUTHOR */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div className="rounded-3xl bg-[#E8DFCA]/65 border border-[#243D2C]/15 p-7 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-sm">
+          {/* Scrapbook Portrait Frame */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-sm">
+              <div className="bg-white p-4 pb-6 rounded-3xl shadow-md border border-[#243D2C]/10 -rotate-1 transition-transform duration-300 hover:rotate-0">
+                <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br from-[#A3B18A]/30 via-[#E8DFCA]/70 to-[#806044]/20 border-2 border-dashed border-[#647653]/45 flex flex-col items-center justify-center text-center p-6">
+                  {AUTHOR_PROFILE.profileImage ? (
+                    <img
+                      src={AUTHOR_PROFILE.profileImage}
+                      alt={`${AUTHOR_PROFILE.name} — Creator of TheSCAYWay`}
+                      className="w-full h-full object-cover rounded-xl"
+                    />
+                  ) : (
+                    <>
+                      <div className="w-16 h-16 rounded-full bg-[#243D2C] text-[#F7F5ED] flex items-center justify-center mb-4 shadow-sm">
+                        <Icon name="camera" className="w-7 h-7 text-[#A3B18A]" />
+                      </div>
+                      <p className="font-editorial text-2xl font-semibold text-[#243D2C]">
+                        Sofia’s Photo Slot
+                      </p>
+                      <p className="text-xs text-[#647653] mt-2 leading-relaxed max-w-[220px]">
+                        Replace with your favorite trail, painting, or outdoor portrait anytime in{' '}
+                        <code className="font-mono text-[#243D2C]">AUTHOR_PROFILE</code>.
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between px-1">
+                  <div>
+                    <p className="font-editorial text-xl font-semibold text-[#243D2C] leading-none">
+                      {AUTHOR_PROFILE.name}
+                    </p>
+                    <p className="text-xs text-[#647653] mt-1">
+                      Age {AUTHOR_PROFILE.age} • {AUTHOR_PROFILE.location}
+                    </p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#243D2C] text-[#F7F5ED] text-[11px] font-medium">
+                    Creator
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Introduction Copy */}
+          <div className="lg:col-span-7">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#243D2C] text-[#F7F5ED] text-xs uppercase tracking-[0.2em] font-medium mb-5">
+              <Icon name="compass" className="w-3.5 h-3.5 text-[#A3B18A]" />
+              {AUTHOR_PROFILE.badge}
+            </span>
+
+            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-semibold text-[#243D2C] leading-[1.08] mb-4">
+              {AUTHOR_PROFILE.headline}
+            </h1>
+
+            <p className="font-editorial italic text-2xl sm:text-3xl text-[#806044] leading-snug mb-6">
+              {AUTHOR_PROFILE.subtitle}
+            </p>
+
+            <p className="text-[#243D2C]/85 text-base sm:text-lg leading-relaxed mb-8">
+              Hi! I’m Sofia—the person behind <strong>TheSCAYWay</strong>. Welcome to my corner of
+              the internet, where muddy hiking boots, paint-stained fingers, camp recipes, and
+              everyday curiosity all live in one place.
+            </p>
+
+            <div className="flex flex-wrap gap-3">
+              <button
+                onClick={() => onNavigate('adventures')}
+                className="px-6 py-3 rounded-full bg-[#243D2C] text-[#F7F5ED] text-sm font-semibold hover:bg-[#647653] transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                Explore My Adventures
+                <Icon name="arrowRight" className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => onNavigate('creative-corner')}
+                className="px-6 py-3 rounded-full bg-[#F7F5ED] text-[#243D2C] border border-[#243D2C]/20 text-sm font-semibold hover:bg-white transition-colors"
+              >
+                Visit Creative Corner
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* B. MY STORY */}
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="flex items-center gap-3 mb-3">
+          <span className="h-px w-8 bg-[#806044]" />
+          <span className="text-xs uppercase tracking-[0.24em] text-[#806044] font-semibold">
+            My Story
+          </span>
+        </div>
+
+        <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-[#243D2C] mb-6 leading-tight">
+          Who I Am & How I Spend My Days
+        </h2>
+
+        <div className="space-y-5 text-[#243D2C]/85 text-base sm:text-lg leading-relaxed">
+          <p>
+            My name is <strong>Sofia Soledad</strong>, I’m 13 years old, and I’m from the
+            Philippines. If there’s one thing that describes me best, it’s that I love trying new
+            things—especially the kinds of hobbies that take me outside or let me make something
+            with my own hands.
+          </p>
+          <p>
+            While a lot of people my age spend most of their free time scrolling through the same
+            trends, I’ve always been drawn to things that feel a little different: packing a bag for
+            a trail, setting up camp outdoors, painting landscapes, cooking new dishes from scratch,
+            and jumping into different sports whenever I get the chance.
+          </p>
+          <p>
+            I don’t think you have to pick just one box to fit into. You can love getting dusty on a
+            hike in the morning and spend the afternoon quietly painting or testing a recipe in the
+            kitchen. That mix of energy, creativity, and curiosity is what makes life fun for me.
+          </p>
+        </div>
+      </section>
+
+      {/* C. THINGS I LOVE */}
+      <section className="bg-[#E8DFCA]/55 border-y border-[#243D2C]/10 py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-12">
+            <span className="text-xs uppercase tracking-[0.24em] text-[#647653] font-semibold">
+              Things I Love
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-[#243D2C] mt-1 mb-3">
+              Six Hobbies That Keep Me Curious
+            </h2>
+            <p className="text-sm sm:text-base text-[#243D2C]/80 leading-relaxed">
+              Every hobby teaches me something different—patience on the trail, creativity on paper,
+              and confidence when trying something unfamiliar.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {AUTHOR_PROFILE.hobbies.map((hobby) => (
+              <article
+                key={hobby.title}
+                className="group bg-[#F7F5ED] rounded-2xl overflow-hidden border border-[#243D2C]/10 hover:border-[#243D2C]/30 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col"
+              >
+                <div className="relative h-52 overflow-hidden">
+                  <img
+                    src={hobby.image}
+                    alt={hobby.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#243D2C]/70 via-transparent to-transparent" />
+                  <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-[#F7F5ED]/95 text-[#243D2C] flex items-center justify-center shadow-sm">
+                    <Icon name={hobby.icon} className="w-4 h-4 text-[#243D2C]" />
+                  </span>
+                  <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-[#243D2C]/85 text-[#E8DFCA] text-[11px] font-medium">
+                    {hobby.tag}
+                  </span>
+                </div>
+
+                <div className="p-6 flex-grow">
+                  <h3 className="font-editorial text-2xl font-semibold text-[#243D2C] mb-2">
+                    {hobby.title}
+                  </h3>
+                  <p className="text-sm text-[#243D2C]/80 leading-relaxed">{hobby.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* D. WHY I STARTED THIS WEBSITE + E. WHAT THIS WEBSITE MEANS TO ME */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Why I Started This Website */}
+          <div className="lg:col-span-7 bg-white/85 rounded-3xl p-7 sm:p-10 border border-[#243D2C]/10 shadow-sm">
+            <span className="text-xs uppercase tracking-[0.24em] text-[#806044] font-semibold">
+              Why I Started This Website
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#243D2C] mt-2 mb-5 leading-tight">
+              Having Niche Hobbies Doesn’t Mean You’re Alone
+            </h2>
+            <div className="space-y-4 text-[#243D2C]/85 text-base leading-relaxed mb-7">
+              <p>
+                When your favorite hobbies are a little different from everyone else’s around you,
+                it’s easy to feel like you’re the only person who cares about them. I built this
+                website to be a reminder that you’re definitely not alone.
+              </p>
+              <p>
+                Everyone deserves a space where they can explore what genuinely interests them,
+                pick up useful ideas, and feel proud of the things they enjoy—even if those things
+                aren’t the most popular hobbies at school or online.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              {[
+                'Connect with people who share similar interests',
+                'Encourage others to try new hobbies & experiences',
+                'Share useful ideas and things I learn along the way',
+                'Inspire people to embrace their unique interests',
+                'Express my personality, creativity, and thoughts',
+                'Build a welcoming space to discover something new',
+              ].map((goal) => (
+                <div
+                  key={goal}
+                  className="flex items-start gap-2.5 p-3 rounded-xl bg-[#E8DFCA]/55 text-[#243D2C]"
+                >
+                  <Icon name="check" className="w-4 h-4 text-[#647653] shrink-0 mt-0.5" />
+                  <span>{goal}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* What This Website Means to Me */}
+          <div className="lg:col-span-5 bg-[#243D2C] text-[#F7F5ED] rounded-3xl p-7 sm:p-10 shadow-md">
+            <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#A3B18A] font-semibold mb-3">
+              <Icon name="sparkles" className="w-4 h-4" />
+              What This Space Means to Me
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#F7F5ED] mb-5 leading-tight">
+              More Than Just Pages & Articles
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-[#F7F5ED]/85 leading-relaxed">
+              <p>
+                To me, <strong>TheSCAYWay</strong> isn’t just a website or a list of posts. It’s a
+                living creative journal and outdoor scrapbook where curiosity, creativity,
+                adventure, and individuality come together.
+              </p>
+              <p>
+                It’s a place where I can document what I’m learning—from trail notes and camp meals
+                to sketches and sports—and hopefully spark someone else’s curiosity to try
+                something they’ve always wanted to do.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#F7F5ED]/15 grid grid-cols-2 gap-4 text-xs">
+              <div>
+                <span className="block text-[#A3B18A] uppercase tracking-wider">Mood</span>
+                <strong className="text-sm text-white mt-0.5 block">Curious & Adventurous</strong>
+              </div>
+              <div>
+                <span className="block text-[#A3B18A] uppercase tracking-wider">Home Base</span>
+                <strong className="text-sm text-white mt-0.5 block">Philippines</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* F. A LITTLE MESSAGE TO VISITORS */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+        <div className="rounded-3xl bg-[#E8DFCA] border border-[#243D2C]/15 p-8 sm:p-12 text-center shadow-sm">
+          <div className="w-11 h-11 rounded-full bg-[#243D2C] text-[#A3B18A] flex items-center justify-center mx-auto mb-5">
+            <Icon name="heart" className="w-5 h-5" />
+          </div>
+
+          <span className="text-xs uppercase tracking-[0.25em] text-[#806044] font-semibold">
+            A Little Message to Visitors
+          </span>
+
+          <h2 className="font-editorial text-3xl sm:text-4xl md:text-5xl font-semibold text-[#243D2C] mt-2 mb-5">
+            Never Feel Embarrassed About Loving Something Different
+          </h2>
+
+          <p className="max-w-2xl mx-auto text-base sm:text-lg text-[#243D2C]/85 leading-relaxed mb-8">
+            Thank you for stopping by and spending time here. Whatever you’re into—whether it’s
+            hiking trails, painting quietly in your room, learning to cook, playing a sport, or
+            starting a brand-new hobby from scratch—stay curious, keep exploring, and never feel
+            embarrassed about enjoying something that makes you different.
+          </p>
+
+          <p className="font-editorial italic text-2xl text-[#806044] mb-8">
+            — Sofia Soledad
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => onNavigate('home')}
+              className="px-6 py-3 rounded-full bg-[#243D2C] text-[#F7F5ED] text-sm font-semibold hover:bg-[#647653] transition-colors"
+            >
+              Back to Home
+            </button>
+            <button
+              onClick={() => onNavigate('camp-kitchen')}
+              className="px-6 py-3 rounded-full bg-[#F7F5ED] text-[#243D2C] border border-[#243D2C]/20 text-sm font-semibold hover:bg-white transition-colors"
+            >
+              Check Out Camp & Kitchen
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================================
+   PAGE 1: HOME
+   ============================================================================ */
 function HomePage({ onNavigate, onOpenLightbox }) {
   const [quoteIdx, setQuoteIdx] = useState(0);
 
@@ -479,10 +876,10 @@ function HomePage({ onNavigate, onOpenLightbox }) {
               <Icon name="arrowRight" className="w-4 h-4" />
             </button>
             <button
-              onClick={() => onNavigate('photography')}
+              onClick={() => onNavigate('about')}
               className="px-7 py-3.5 rounded-full bg-[#243D2C]/60 backdrop-blur-md text-[#F7F5ED] border border-[#F7F5ED]/35 font-medium text-sm tracking-wide hover:bg-[#F7F5ED]/15 transition-all duration-300"
             >
-              Explore Photography
+              Meet Sofia
             </button>
           </div>
         </div>
@@ -688,6 +1085,9 @@ function HomePage({ onNavigate, onOpenLightbox }) {
   );
 }
 
+/* ============================================================================
+   PAGE 2: ADVENTURES + DEDICATED POST VIEW
+   ============================================================================ */
 function AdventuresPage({ onSelectAdventure }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -944,6 +1344,9 @@ function AdventureDetailPage({ adventure, onBack, onSelectAdventure, onCopyLink,
   );
 }
 
+/* ============================================================================
+   PAGE 3: CAMP & KITCHEN + DEDICATED RECIPE VIEW
+   ============================================================================ */
 function CampKitchenPage({ onSelectRecipe }) {
   const [filterType, setFilterType] = useState('All');
 
@@ -1179,6 +1582,9 @@ function RecipeDetailPage({ recipe, checkedIngredients, onToggleIngredient, onBa
   );
 }
 
+/* ============================================================================
+   PAGE 4: PHOTOGRAPHY
+   ============================================================================ */
 function PhotographyPage({ onOpenLightbox }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -1260,6 +1666,9 @@ function PhotographyPage({ onOpenLightbox }) {
   );
 }
 
+/* ============================================================================
+   PAGE 5: CREATIVE CORNER + DEDICATED ARTWORK VIEW
+   ============================================================================ */
 function CreativeCornerPage({ onSelectArt }) {
   const [selectedMedium, setSelectedMedium] = useState('All');
 
@@ -1600,7 +2009,7 @@ function Footer({ onNavigate }) {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#F7F5ED]/60 gap-4">
-          <p>© {new Date().getFullYear()} TheSCAYWay. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} TheSCAYWay. Created by Sofia Soledad.</p>
           <p>Crafted with earthy tones & mountain air.</p>
         </div>
       </div>
