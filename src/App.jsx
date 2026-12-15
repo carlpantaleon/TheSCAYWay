@@ -20,7 +20,7 @@ const AUTHOR_PROFILE = {
   badge: 'About the Author • 13 • Philippines',
   headline: 'Meet Sofia Soledad',
   subtitle: 'Curious explorer, outdoor beginner, painter, and believer in weird & wonderful hobbies.',
-  profileImage: '', // Example: './images/sofia.jpg'
+ profileImage: './24212.jpeg',
   hobbies: [
     {
       title: 'Hiking & Exploring Nature',
